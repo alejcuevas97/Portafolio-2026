@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import patinpayImage from './assets/patinpay.webp'
+import profileImage from './assets/alejandro-cuevas-profile.jpg'
 import BackendScrollStory from './components/BackendScrollStory'
 import './App.css'
 
@@ -15,58 +16,124 @@ const Icon = ({ name }: { name: string }) => (
   </svg>
 )
 
-const ArchitectureDiagram = () => (
-  <div className="architecture senior-architecture" role="group" aria-label="Production backend architecture">
-    <div className="arch-grid" />
-    <div className="senior-arch-header">
-      <div><span className="senior-arch-status" /> <span>Production architecture</span></div>
-      <span className="senior-arch-status-text">SYSTEM / 01</span>
-    </div>
+const WelcomeArchitecture = ({ language }: { language: 'es' | 'en' }) => {
+  const text = language === 'es'
+    ? {
+        title: 'Arquitectura backend, de extremo a extremo',
+        caption: 'TOPOLOGÍA DE REFERENCIA · CONCEPTUAL',
+        client: 'Clientes web / API',
+        edge: 'DNS · CDN · WAF',
+        proxy: 'Reverse proxy',
+        proxyDetail: 'TLS · enrutamiento',
+        balancer: 'Balanceador L7',
+        balancerDetail: 'Health checks · límites',
+        app: 'Pool de aplicación · Django / DRF',
+        instance: 'API',
+        data: 'Persistencia y trabajo asíncrono',
+        primary: 'PostgreSQL · primario',
+        replica: 'Réplica de lectura',
+        broker: 'Redis · caché / broker',
+        worker: 'Celery · workers',
+        observability: 'Observabilidad',
+        telemetry: 'Métricas · logs · trazas',
+        delivery: 'Entrega',
+        pipeline: 'CI/CD · contenedores',
+        capTitle: 'El teorema CAP',
+        capIntro: 'Ante una partición de red, un sistema distribuido debe priorizar:',
+        consistency: 'Consistencia',
+        consistencyText: 'Lecturas coherentes entre nodos.',
+        availability: 'Disponibilidad',
+        availabilityText: 'Responder a cada solicitud.',
+        partition: 'Tolerancia a particiones',
+        partitionText: 'Seguir operando ante fallos de comunicación.',
+        capNote: 'La elección entre consistencia y disponibilidad depende del dominio y sus garantías; no existe una combinación universal.',
+        flow: 'Flujo de solicitud y procesamiento asíncrono',
+        status: 'FLUJO DE SOLICITUD · REFERENCIA',
+      }
+    : {
+        title: 'End-to-end backend architecture',
+        caption: 'REFERENCE TOPOLOGY · CONCEPTUAL',
+        client: 'Web / API clients',
+        edge: 'DNS · CDN · WAF',
+        proxy: 'Reverse proxy',
+        proxyDetail: 'TLS · routing',
+        balancer: 'Layer 7 load balancer',
+        balancerDetail: 'Health checks · rate limits',
+        app: 'Application pool · Django / DRF',
+        instance: 'API',
+        data: 'Persistence & asynchronous work',
+        primary: 'PostgreSQL · primary',
+        replica: 'Read replica',
+        broker: 'Redis · cache / broker',
+        worker: 'Celery · workers',
+        observability: 'Observability',
+        telemetry: 'Metrics · logs · traces',
+        delivery: 'Delivery',
+        pipeline: 'CI/CD · containers',
+        capTitle: 'The CAP theorem',
+        capIntro: 'When a network partition occurs, a distributed system must prioritize:',
+        consistency: 'Consistency',
+        consistencyText: 'Coherent reads across nodes.',
+        availability: 'Availability',
+        availabilityText: 'Responding to every request.',
+        partition: 'Partition tolerance',
+        partitionText: 'Continue despite communication failures.',
+        capNote: 'The consistency-versus-availability trade-off depends on domain guarantees; there is no universal choice.',
+        flow: 'Request and asynchronous-processing flow',
+        status: 'REQUEST FLOW · REFERENCE',
+      }
 
-    <div className="senior-arch-body">
-      <svg className="senior-arch-flow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path className="senior-arch-flow-track" d="M15 22V62 M23 62C34 62 34 22 43 22 M52 28V53 M59 62C71 62 69 22 78 22 M59 24C73 24 70 43 78 43 M84 49V62" />
-        <path className="senior-arch-flow-pulse senior-arch-flow-main" d="M15 22V62 M23 62C34 62 34 22 43 22 M52 28V53 M59 62C71 62 69 22 78 22" />
-        <path className="senior-arch-flow-pulse senior-arch-flow-async" d="M59 24C73 24 70 43 78 43 M84 49V62" />
-        <circle className="senior-arch-packet" r="1.4"><animateMotion dur="4.8s" repeatCount="indefinite" path="M15 22V62" /></circle>
-        <circle className="senior-arch-packet" r="1.4"><animateMotion begin=".45s" dur="4.8s" repeatCount="indefinite" path="M23 62C34 62 34 22 43 22" /></circle>
-        <circle className="senior-arch-packet" r="1.4"><animateMotion begin=".9s" dur="4.8s" repeatCount="indefinite" path="M52 28V53" /></circle>
-        <circle className="senior-arch-packet" r="1.4"><animateMotion begin="1.8s" dur="4.8s" repeatCount="indefinite" path="M59 62C71 62 69 22 78 22" /></circle>
-        <circle className="senior-arch-packet" r="1.4"><animateMotion begin="2.7s" dur="4.8s" repeatCount="indefinite" path="M59 24C73 24 70 43 78 43" /></circle>
-        <circle className="senior-arch-packet" r="1.4"><animateMotion begin="3.3s" dur="4.8s" repeatCount="indefinite" path="M84 49V62" /></circle>
-      </svg>
-      <div className="senior-arch-column senior-arch-edge">
-        <span className="senior-arch-label">01 · EDGE</span>
-        <div className="senior-arch-node senior-arch-client flow-node flow-client"><span className="node-dot" /><div><strong>Web & API clients</strong><small>Validated requests</small></div></div>
-        <div className="senior-arch-arrow"><span>HTTPS</span><i /></div>
-        <div className="senior-arch-node flow-node flow-api"><span className="node-code">&lt;/&gt;</span><div><strong>API Gateway</strong><small>Routing · auth · validation</small></div></div>
+  return (
+    <section className="welcome-blueprint" aria-label={text.title}>
+      <div className="blueprint-topline">
+        <h2>{text.title}</h2>
+        <span>{text.caption}</span>
       </div>
-
-      <div className="senior-arch-column senior-arch-core">
-        <span className="senior-arch-label">02 · APPLICATION</span>
-        <div className="senior-arch-node senior-arch-django flow-node flow-django"><span className="django-mark">dj</span><div><strong>Django / DRF</strong><small>Domain services & REST APIs</small></div></div>
-        <div className="senior-arch-services">
-          <div className="senior-arch-service flow-node flow-business"><span>01</span><strong>Business logic</strong></div>
-          <div className="senior-arch-service flow-node"><span>02</span><strong>Data access</strong></div>
-          <div className="senior-arch-service flow-node flow-tasks"><span>03</span><strong>Integrations</strong></div>
+      <div className="blueprint-layout">
+        <div className="blueprint-topology" role="img" aria-label={text.flow}>
+          <svg className="blueprint-routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className="blueprint-route" d="M20 11H43 M50 17V23 M50 34V39 M50 49V55 M50 67V73 M50 82V89 M36 65C33 72 27 73 24 78 M64 65C67 72 73 73 76 78" />
+            <path className="blueprint-route blueprint-route-live" d="M20 11H43 M50 17V23 M50 34V39 M50 49V55 M50 67V73 M64 65C67 72 73 73 76 78" />
+            <circle className="blueprint-packet" r="1"><animateMotion dur="2.8s" repeatCount="indefinite" path="M20 11H43 M50 17V23 M50 34V39 M50 49V55 M50 67V73" /></circle>
+            <circle className="blueprint-packet blueprint-packet-async" r="1"><animateMotion begin="1.4s" dur="2.8s" repeatCount="indefinite" path="M64 65C67 72 73 73 76 78" /></circle>
+          </svg>
+          <div className="blueprint-layer blueprint-entry">
+            <div className="blueprint-node"><span>◎</span><strong>{text.client}</strong></div>
+            <div className="blueprint-node blueprint-node-accent"><span>◉</span><strong>{text.edge}</strong></div>
+          </div>
+          <div className="blueprint-layer blueprint-routing">
+            <div className="blueprint-node"><span>N</span><strong>{text.proxy}<small>{text.proxyDetail}</small></strong></div>
+            <div className="blueprint-node blueprint-node-accent"><span>⇄</span><strong>{text.balancer}<small>{text.balancerDetail}</small></strong></div>
+          </div>
+          <div className="blueprint-layer blueprint-app">
+            <div className="blueprint-layer-title">{text.app}</div>
+            {[1, 2, 3].map(instance => <div className="blueprint-instance" key={instance}><span>dj</span><strong>{text.instance} 0{instance}</strong></div>)}
+          </div>
+          <div className="blueprint-layer blueprint-data">
+            <div className="blueprint-layer-title">{text.data}</div>
+            <div className="blueprint-node blueprint-node-db"><span>♢</span><strong>{text.primary}</strong></div>
+            <div className="blueprint-node blueprint-node-db"><span>↳</span><strong>{text.replica}</strong></div>
+            <div className="blueprint-node blueprint-node-cache"><span>◆</span><strong>{text.broker}</strong></div>
+          </div>
+          <div className="blueprint-layer blueprint-ops">
+            <div className="blueprint-node blueprint-node-ops"><span>◌</span><strong>{text.observability}<small>{text.telemetry}</small></strong></div>
+            <div className="blueprint-node blueprint-node-ops"><span>⌘</span><strong>{text.delivery}<small>{text.pipeline}</small></strong></div>
+            <div className="blueprint-node blueprint-node-worker"><span>C</span><strong>{text.worker}</strong></div>
+          </div>
         </div>
+        <aside className="cap-panel">
+          <div className="cap-heading"><span>01 / DISTRIBUTED SYSTEMS</span><h3>{text.capTitle}</h3><p>{text.capIntro}</p></div>
+          <div className="cap-triad">
+            <article><b>C</b><div><strong>{text.consistency}</strong><small>{text.consistencyText}</small></div></article>
+            <article><b>A</b><div><strong>{text.availability}</strong><small>{text.availabilityText}</small></div></article>
+            <article><b>P</b><div><strong>{text.partition}</strong><small>{text.partitionText}</small></div></article>
+          </div>
+          <p className="cap-note">{text.capNote}</p>
+        </aside>
       </div>
-
-      <div className="senior-arch-column senior-arch-data">
-        <span className="senior-arch-label">03 · DATA & ASYNC</span>
-        <div className="senior-arch-node flow-node flow-postgres"><span>♢</span><div><strong>PostgreSQL</strong><small>Persistent data</small></div></div>
-        <div className="senior-arch-node senior-arch-redis flow-node flow-redis"><span>◆</span><div><strong>Redis</strong><small>Cache · broker</small></div></div>
-        <div className="senior-arch-node senior-arch-celery flow-node flow-celery"><span>C</span><div><strong>Celery</strong><small>Background jobs</small></div></div>
-      </div>
-    </div>
-
-    <div className="senior-arch-footer">
-      <div><span>CI/CD</span><strong>GitHub Actions</strong></div>
-      <div><span>RUNTIME</span><strong>Docker</strong></div>
-      <div><span>OBSERVABILITY</span><strong>Grafana · Loki · Tempo</strong></div>
-    </div>
-  </div>
-)
+    </section>
+  )
+}
 
 type Language = 'es' | 'en'
 type Theme = 'dark' | 'light'
@@ -74,6 +141,7 @@ type Theme = 'dark' | 'light'
 const copy = {
   es: {
     menu: 'Menú', contact: 'Contacto', home: 'Inicio', projects: 'Proyectos', lab: 'Laboratorio', stack: 'Tecnologías', certificates: 'Certificados', experience: 'Experiencia', about: 'Perfil',
+    welcomeKicker: 'ALEJANDRO CUEVAS · BACKEND ENGINEERING', welcomeTitle: 'Sistemas que resisten la complejidad.', welcomeDescription: 'Arquitectura, tráfico, datos y decisiones distribuidas: una vista conceptual de cómo fluye un backend moderno.', welcomeSkip: 'Entrar al portafolio', welcomeStatus: 'ARQUITECTURA CONCEPTUAL',
     switchToDark: 'Cambiar a modo oscuro', switchToLight: 'Cambiar a modo claro',
     role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV', skipStory: 'Saltar animación', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
     philosophyKicker: 'Principios de ingeniería', philosophyTitle: 'Cómo diseño software',
@@ -113,6 +181,7 @@ const copy = {
   },
   en: {
     menu: 'Menu', contact: 'Contact', home: 'Home', projects: 'Projects', lab: 'Backend Lab', stack: 'Tech Stack', certificates: 'Certificates', experience: 'Experience', about: 'About',
+    welcomeKicker: 'ALEJANDRO CUEVAS · BACKEND ENGINEERING', welcomeTitle: 'Systems built for complexity.', welcomeDescription: 'Architecture, traffic, data, and distributed decisions: a conceptual view of how a modern backend flows.', welcomeSkip: 'Enter portfolio', welcomeStatus: 'CONCEPTUAL ARCHITECTURE',
     switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
     role: 'Backend Developer', headline: ['Engineering', 'reliable backend', 'systems.'], description: 'I build backend applications, APIs and integrations with Python and Django, focusing on architecture, maintainability and production-ready solutions.', explore: 'Explore projects', cv: 'Download CV', skipStory: 'Skip animation', indexLog: 'Illustrative scenario: index created · sequential scan → indexed lookup. This does not describe a change in PATINPAY or any other project.',
     philosophyKicker: 'Engineering principles', philosophyTitle: 'How I engineer software',
@@ -157,7 +226,106 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('language') === 'en' ? 'en' : 'es'))
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('theme') === 'light' ? 'light' : 'light'))
+  const [welcome, setWelcome] = useState<'playing' | 'exiting' | 'done'>(() => (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'playing'
+  ))
+  const welcomeSkipRef = useRef<HTMLButtonElement>(null)
+  const welcomeVisible = welcome !== 'done'
   const t = copy[language]
+
+  useEffect(() => {
+    if (!welcomeVisible) return
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+    }
+  }, [welcomeVisible])
+
+  useEffect(() => {
+    if (!welcomeVisible) return
+    welcomeSkipRef.current?.focus()
+  }, [welcomeVisible])
+
+  useEffect(() => {
+    if (welcome !== 'playing') return
+
+    let remaining = 4200
+    let startedAt = 0
+    let timer = 0
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const startTimer = () => {
+      if (document.hidden || motionPreference.matches || timer) return
+      startedAt = Date.now()
+      timer = window.setTimeout(() => setWelcome('exiting'), remaining)
+    }
+    const pauseTimer = () => {
+      if (!timer) return
+      window.clearTimeout(timer)
+      timer = 0
+      remaining = Math.max(0, remaining - (Date.now() - startedAt))
+    }
+    const onVisibilityChange = () => {
+      if (document.hidden) pauseTimer()
+      else startTimer()
+    }
+    const onMotionChange = () => {
+      if (motionPreference.matches) {
+        pauseTimer()
+        setWelcome('done')
+      } else {
+        startTimer()
+      }
+    }
+
+    startTimer()
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    motionPreference.addEventListener('change', onMotionChange)
+    return () => {
+      pauseTimer()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      motionPreference.removeEventListener('change', onMotionChange)
+    }
+  }, [welcome])
+
+  useEffect(() => {
+    if (welcome !== 'exiting') return
+    const timer = window.setTimeout(() => setWelcome('done'), 700)
+    return () => window.clearTimeout(timer)
+  }, [welcome])
+
+  useEffect(() => {
+    if (!welcomeVisible) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setWelcome('exiting')
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const dialog = document.querySelector<HTMLElement>('.welcome-screen')
+      const focusable = dialog?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+      if (!focusable?.length) {
+        event.preventDefault()
+        welcomeSkipRef.current?.focus()
+        return
+      }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [welcomeVisible])
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -257,6 +425,31 @@ function App() {
 
   return (
     <>
+      {welcomeVisible && (
+        <div className={`welcome-screen${welcome === 'exiting' ? ' is-exiting' : ''}`} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+          <div className="intro-grid" aria-hidden="true"><span /><span /><span /></div>
+          <div className="welcome-frame welcome-profile">
+            <div className="welcome-topbar">
+              <div className="welcome-brand"><span className="brand-mark">AC</span><span>{t.welcomeKicker}</span></div>
+              <button ref={welcomeSkipRef} className="welcome-skip" type="button" onClick={() => setWelcome('exiting')}>{t.welcomeSkip}<span aria-hidden="true">↗</span></button>
+            </div>
+            <div className="welcome-identity">
+              <div className="welcome-avatar" aria-label="Alejandro Cuevas">
+                <div className="welcome-avatar-orbit" />
+                <img src={profileImage} alt="Alejandro Cuevas" width="300" height="300" fetchPriority="high" />
+                <small>{language === 'es' ? 'Perfil técnico' : 'Technical profile'}</small>
+              </div>
+              <div className="welcome-intro">
+                <p className="welcome-eyebrow"><span />{language === 'es' ? 'Backend Engineering' : 'Backend Engineering'}</p>
+                <h1 id="welcome-title">Alejandro Cuevas</h1>
+                <p>{language === 'es' ? 'Diseño APIs, datos y sistemas preparados para evolucionar.' : 'I design APIs, data, and systems prepared to evolve.'}</p>
+              </div>
+            </div>
+            <div className="welcome-footer"><span><i />{language === 'es' ? 'INICIALIZANDO PORTAFOLIO' : 'INITIALIZING PORTFOLIO'}</span><span className="welcome-progress"><b /></span></div>
+          </div>
+        </div>
+      )}
+      <div className="portfolio-shell" inert={welcomeVisible}>
       <div className="scroll-trace" aria-hidden="true">
         <span className="scroll-trace-progress" />
         <span className="scroll-trace-node scroll-trace-node-home" />
@@ -293,7 +486,7 @@ function App() {
             <div className="tech-row" aria-label="Primary technologies"><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
             <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
           </div>
-          <ArchitectureDiagram />
+          <div className="hero-architecture"><WelcomeArchitecture language={language} /></div>
         </section>
 
         <section className="stack section" id="stack">
@@ -376,6 +569,7 @@ function App() {
       </main>
 
       <footer data-reveal><a className="brand" href="#home"><span className="brand-mark">AC</span><span>Alejandro Cuevas</span></a><p>{t.footerText}</p><span>© 2026</span></footer>
+      </div>
     </>
   )
 }

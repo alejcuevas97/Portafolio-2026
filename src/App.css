@@ -116,6 +116,7 @@ html[data-scroll-section="stack"] .header,html[data-scroll-section="projects"] .
 .contact-button{border-color:rgba(143,169,224,.52);color:#ecedf4}
 .contact-button:hover{background:rgba(217,154,91,.09)}
 .hero-section{min-height:760px;padding:144px clamp(28px,6.5vw,96px) 100px;background:linear-gradient(110deg,#171615 0%,#100f0e 72%)}
+.hero-architecture{width:100%;min-width:0}.hero-architecture .welcome-blueprint{height:auto;min-height:470px}.hero-architecture .blueprint-layout{height:430px;grid-template-columns:minmax(0,1fr) minmax(190px,220px)}.hero-architecture .blueprint-topology{height:100%;min-height:0}.hero-architecture .cap-panel{height:100%;padding:16px}.hero-architecture .blueprint-topline h2{font-size:13px}
 .hero-copy h1{font-size:clamp(58px,5.2vw,74px);font-weight:700;letter-spacing:-.052em;line-height:1.01}
 .hero-copy h1 em,.case-copy h2 strong{color:var(--lime)}
 .hero-description{font-size:18px;line-height:1.72;color:#c0c6d0}
@@ -192,7 +193,7 @@ html[data-scroll-section="stack"] .header,html[data-scroll-section="projects"] .
 footer{font-size:13px;color:#a3aab7}
 
 @media(max-width:900px){
-  .senior-architecture{max-width:none}
+  .senior-architecture{max-width:none}.hero-section{grid-template-columns:1fr}.hero-architecture{max-width:none}.hero-architecture .welcome-blueprint{height:auto}.hero-architecture .blueprint-layout{grid-template-columns:1fr}
   .hero-section{min-height:0;padding:118px 24px 72px}
   .section{padding:82px 24px}
   .case-layout{gap:22px}
@@ -511,6 +512,355 @@ button:active, a:active, .button:active, .theme-toggle:active,
   .senior-arch-body{transform:rotateX(1deg) rotateY(-1deg)}
   .senior-arch-flow-pulse{animation:none;stroke-dasharray:none;opacity:.55}
   .senior-arch-packet{display:none}
+}
+
+.portfolio-shell{min-height:100vh}
+.welcome-screen{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  overflow-y:auto;
+  padding:clamp(20px,3vh,36px) clamp(20px,4vw,64px);
+  color:#f0f2f7;
+  background:radial-gradient(ellipse at 40% 40%,rgba(39,57,100,.24),transparent 48%),#090b10;
+  isolation:isolate;
+}
+.welcome-screen::before{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background-image:linear-gradient(rgba(119,142,186,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(119,142,186,.035) 1px,transparent 1px);
+  background-size:36px 36px;
+  content:'';
+  mask-image:linear-gradient(transparent,#000 14%,#000 88%,transparent);
+}
+.welcome-frame{
+  width:min(1480px,100%);
+  min-height:calc(100dvh - clamp(40px,6vh,72px));
+  margin:auto;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:clamp(16px,2.4vh,28px);
+}
+.welcome-header{
+  display:grid;
+  grid-template-columns:minmax(200px,1fr) minmax(320px,2fr) auto;
+  align-items:center;
+  gap:32px;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(143,169,224,.14);
+}
+.welcome-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#9ca9bd;
+  font:600 10px/1.5 'JetBrains Mono',monospace;
+  letter-spacing:.065em;
+}
+.welcome-brand .brand-mark{color:#dce6f8;font-size:27px}
+.welcome-intro h1{
+  margin:0;
+  color:#f3f4f6;
+  font-size:clamp(28px,3vw,42px);
+  line-height:1.05;
+  letter-spacing:-.05em;
+}
+.welcome-intro p{
+  max-width:660px;
+  margin:8px 0 0;
+  color:#aeb7c8;
+  font-size:13px;
+  line-height:1.55;
+}
+.welcome-skip{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:0 16px;
+  border:1px solid rgba(143,169,224,.35);
+  border-radius:5px;
+  background:rgba(143,169,224,.08);
+  color:#e7ebf3;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:600;
+}
+.welcome-skip:hover{background:rgba(143,169,224,.16)}
+.welcome-skip:focus-visible{outline:2px solid #a9c1f2;outline-offset:3px}
+.welcome-blueprint{
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.blueprint-topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.blueprint-topline h2{
+  margin:0;
+  color:#e5eaf3;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+.blueprint-topline>span,.cap-heading>span{
+  color:#74839b;
+  font:500 9px/1.4 'JetBrains Mono',monospace;
+  letter-spacing:.09em;
+}
+.blueprint-layout{
+  min-height:0;
+  flex:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(250px,300px);
+  gap:18px;
+}
+.blueprint-topology{
+  position:relative;
+  min-height:470px;
+  display:grid;
+  grid-template-rows:.8fr .8fr 1.05fr 1.05fr .82fr;
+  gap:8px;
+  padding:12px 16px;
+  border:1px solid rgba(130,153,195,.18);
+  border-radius:7px;
+  background:linear-gradient(145deg,rgba(16,21,33,.94),rgba(10,13,20,.94));
+  box-shadow:inset 0 0 80px rgba(58,81,133,.08),0 18px 55px rgba(0,0,0,.18);
+  perspective:1500px;
+  isolation:isolate;
+}
+.blueprint-topology::before{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  background-image:linear-gradient(rgba(128,151,194,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(128,151,194,.045) 1px,transparent 1px);
+  background-size:28px 28px;
+  content:'';
+}
+.blueprint-routes{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+.blueprint-route{
+  fill:none;
+  stroke:rgba(127,157,212,.3);
+  stroke-width:.28;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.blueprint-route-live{
+  stroke:#8fa9e0;
+  stroke-width:.75;
+  stroke-dasharray:1 2.5;
+  filter:drop-shadow(0 0 2px rgba(143,169,224,.65));
+  animation:architecture-flow 1.5s linear infinite;
+}
+.blueprint-packet{fill:#c0d2f3;filter:drop-shadow(0 0 3px rgba(143,169,224,.85))}
+.blueprint-packet-async{fill:#a9ce88}
+.blueprint-layer{
+  position:relative;
+  z-index:1;
+  display:grid;
+  align-items:center;
+  gap:10px;
+}
+.blueprint-entry,.blueprint-routing{grid-template-columns:1fr 1fr;padding:0 12%}
+.blueprint-app{grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 7px 5px;border:1px solid rgba(143,169,224,.2);border-radius:6px;background:rgba(23,30,46,.53)}
+.blueprint-data{grid-template-columns:1.2fr 1fr 1.2fr;padding:18px 7px 5px;border:1px solid rgba(143,169,224,.14);border-radius:6px;background:rgba(16,21,31,.62)}
+.blueprint-ops{grid-template-columns:1fr 1fr 1.1fr;padding:0 7px}
+.blueprint-node,.blueprint-instance{
+  min-width:0;
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border:1px solid rgba(143,169,224,.23);
+  border-radius:5px;
+  background:rgba(17,23,35,.96);
+  color:#e3e9f3;
+  box-shadow:0 7px 18px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.035);
+  transform:translateZ(9px);
+}
+.blueprint-node>span,.blueprint-instance>span{
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(143,169,224,.2);
+  border-radius:4px;
+  color:#a9c2ee;
+  font:700 12px/1 Satoshi, sans-serif;
+}
+.blueprint-node strong,.blueprint-instance strong{min-width:0;font-size:10px;line-height:1.25}
+.blueprint-node strong small{display:block;margin-top:3px;color:#91a0b6;font-size:8px;font-weight:400;line-height:1.25}
+.blueprint-node-accent{border-color:rgba(143,169,224,.42);background:rgba(37,53,83,.88)}
+.blueprint-node-accent>span{color:#d2e0ff}
+.blueprint-layer-title{
+  position:absolute;
+  top:4px;
+  left:9px;
+  color:#8090aa;
+  font:500 8px/1 'JetBrains Mono',monospace;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.blueprint-instance{
+  min-height:43px;
+  padding:6px;
+  border-color:rgba(143,169,224,.27);
+  background:linear-gradient(135deg,rgba(30,43,68,.98),rgba(16,22,34,.98));
+}
+.blueprint-instance>span{color:#a9ce88;border-color:rgba(169,206,136,.28);font-family:Georgia,serif;font-size:13px}
+.blueprint-instance strong{font-size:9px}
+.blueprint-node-db>span{color:#8cc6ed}
+.blueprint-node-cache>span,.blueprint-node-worker>span{color:#a9ce88}
+.blueprint-node-ops{min-height:38px;padding:6px 8px}
+.blueprint-node-ops>span{flex-basis:21px;width:21px;height:21px}
+.blueprint-node-ops strong{font-size:9px}
+.blueprint-node-ops small{display:block;margin-top:3px;color:#8e9bb0;font-size:8px;font-weight:400}
+.blueprint-node-worker{border-color:rgba(169,206,136,.3)}
+.cap-panel{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  padding:21px 19px;
+  border:1px solid rgba(143,169,224,.17);
+  border-radius:7px;
+  background:linear-gradient(155deg,rgba(19,24,36,.96),rgba(12,15,23,.96));
+  box-shadow:inset 0 0 45px rgba(58,81,133,.06);
+}
+.cap-heading h3{margin:13px 0 8px;color:#eff2f7;font-size:22px;letter-spacing:-.04em}
+.cap-heading p{margin:0;color:#aeb8c8;font-size:11px;line-height:1.55}
+.cap-triad{display:grid;gap:0;margin:18px 0 14px}
+.cap-triad article{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(143,169,224,.12);
+}
+.cap-triad article:last-child{border-bottom:0}
+.cap-triad b{
+  flex:0 0 27px;
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(143,169,224,.28);
+  border-radius:4px;
+  color:#b9ccef;
+  font:700 12px/1 'JetBrains Mono',monospace;
+}
+.cap-triad strong,.cap-triad small{display:block}
+.cap-triad strong{color:#e1e7f0;font-size:11px}
+.cap-triad small{margin-top:4px;color:#929eb1;font-size:9px;line-height:1.45}
+.cap-note{
+  margin:auto 0 0;
+  padding-top:13px;
+  border-top:1px solid rgba(143,169,224,.13);
+  color:#9ca9bc;
+  font-size:10px;
+  line-height:1.55;
+}
+.welcome-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding-top:12px;
+  border-top:1px solid rgba(143,169,224,.12);
+}
+.welcome-footer>span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#8995a9;
+  font:500 9px/1 'JetBrains Mono',monospace;
+  letter-spacing:.08em;
+}
+.welcome-footer>span i{width:6px;height:6px;flex-basis:6px}
+.welcome-footer-note{color:#758196;font:400 9px/1.4 'JetBrains Mono',monospace;text-align:right}
+.welcome-profile{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:22px}.welcome-topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(143,169,224,.14)}.welcome-identity{align-self:center;justify-self:center;width:min(760px,86vw);display:grid;grid-template-columns:300px 1fr;align-items:center;gap:clamp(36px,6vw,82px)}.welcome-avatar{position:relative;width:300px;height:300px;border:1px solid rgba(143,169,224,.22);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 43%,rgba(143,169,224,.16),rgba(10,13,20,.84) 68%);box-shadow:0 30px 80px rgba(0,0,0,.32),inset 0 0 70px rgba(143,169,224,.06)}.welcome-avatar>img{position:absolute;inset:8px;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;border-radius:50%;object-fit:cover;object-position:center 18%;filter:saturate(.92) contrast(1.02)}.welcome-avatar>small{position:absolute;bottom:30px;color:#7f90aa;font:600 9px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.welcome-avatar-orbit{position:absolute;inset:-18px;border:1px solid rgba(143,169,224,.13);border-radius:50%}.welcome-avatar-orbit::before,.welcome-avatar-orbit::after{position:absolute;content:'';border-radius:50%;background:#a9bde0}.welcome-avatar-orbit::before{width:6px;height:6px;top:38px;right:45px;box-shadow:0 0 12px rgba(143,169,224,.7)}.welcome-avatar-orbit::after{width:3px;height:3px;bottom:68px;left:20px}.welcome-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 18px!important;color:#9fb5d7!important;font:600 11px/1.4 'JetBrains Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase}.welcome-eyebrow span{width:7px;height:7px;border-radius:50%;background:#9fb5d7;box-shadow:0 0 12px rgba(159,181,215,.6)}.welcome-intro h1{font-size:clamp(46px,6vw,78px)!important}.welcome-intro>p:last-child{max-width:420px;margin-top:14px!important;font-size:clamp(16px,1.6vw,21px)!important;line-height:1.45!important}.welcome-progress{flex:1!important;max-width:220px;height:1px!important;justify-content:flex-end!important}.welcome-progress b{display:block;width:100%;height:1px;background:linear-gradient(90deg,#9fb5d7,rgba(159,181,215,.08));transform-origin:left}.intro-grid{position:absolute;inset:0;display:flex;justify-content:space-around;pointer-events:none}.intro-grid span{width:1px;height:100%;background:linear-gradient(transparent,rgba(143,169,224,.08),transparent)}
+@media(prefers-reduced-motion:no-preference){
+  .welcome-frame{animation:welcome-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+  .welcome-screen.is-exiting .welcome-frame{animation:welcome-leave .65s cubic-bezier(.4,0,.8,.4) both}
+  .blueprint-topology{animation:blueprint-float 9s ease-in-out infinite alternate}
+  @keyframes welcome-arrive{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .welcome-avatar{animation:profile-arrive 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .welcome-avatar-orbit{animation:orbit-turn 12s linear infinite}
+  .welcome-intro{animation:identity-arrive .9s .12s cubic-bezier(.2,.7,.2,1) both}
+  .welcome-progress b{animation:welcome-progress 4.2s linear both}
+  @keyframes profile-arrive{from{opacity:0;transform:scale(.92) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes orbit-turn{to{transform:rotate(360deg)}}
+  @keyframes identity-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes welcome-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes welcome-leave{to{opacity:0;transform:translateY(-18px) scale(.98)}}
+  @keyframes blueprint-float{from{transform:rotateX(1deg) rotateY(-.5deg)}to{transform:rotateX(-.5deg) rotateY(.5deg)}}
+}
+@media(max-width:600px){
+  .welcome-screen{padding:17px 14px}
+  .hero-architecture .welcome-blueprint{height:auto;min-height:0}.hero-architecture .blueprint-layout{height:auto;grid-template-columns:1fr}.hero-architecture .blueprint-topology{height:470px;min-height:470px}.hero-architecture .cap-panel{height:auto;min-height:300px}
+  .welcome-profile{min-height:calc(100dvh - 34px)}
+  .welcome-identity{width:100%;grid-template-columns:150px 1fr;gap:22px}
+  .welcome-avatar{width:150px;height:150px}
+  .welcome-avatar>img{inset:5px;width:calc(100% - 10px)!important;height:calc(100% - 10px)!important}
+  .welcome-avatar>small{bottom:16px;font-size:7px}
+  .welcome-avatar-orbit{inset:-9px}
+  .welcome-intro h1{font-size:clamp(34px,10vw,44px)!important}
+  .welcome-intro>p:last-child{font-size:13px!important}
+  .welcome-eyebrow{font-size:8px!important;margin-bottom:10px!important}
+  .welcome-frame{min-height:calc(100dvh - 34px);gap:16px}
+  .welcome-header{grid-template-columns:1fr auto;gap:14px;padding-bottom:14px}
+  .welcome-brand{grid-column:1/-1;font-size:9px}
+  .welcome-brand .brand-mark{font-size:23px}
+  .welcome-intro h1{font-size:clamp(26px,7.4vw,34px)}
+  .welcome-intro p{font-size:11px}
+  .welcome-skip{min-height:38px;padding:0 11px;font-size:10px}
+  .welcome-blueprint{gap:10px}
+  .blueprint-topline{align-items:flex-start}
+  .blueprint-topline h2{font-size:13px}
+  .blueprint-topline>span{font-size:7px;text-align:right}
+  .blueprint-layout{grid-template-columns:1fr;gap:10px}
+  .blueprint-topology{min-height:470px;padding:10px 6px;gap:7px}
+  .blueprint-entry,.blueprint-routing{padding:0 4%;gap:7px}
+  .blueprint-node{min-height:39px;gap:5px;padding:6px}
+  .blueprint-node>span{flex-basis:19px;width:19px;height:19px;font-size:10px}
+  .blueprint-node strong{font-size:8px}
+  .blueprint-node strong small{font-size:6px}
+  .blueprint-app,.blueprint-data{padding-right:4px;padding-left:4px;gap:5px}
+  .blueprint-layer-title{left:6px;font-size:7px}
+  .blueprint-instance{min-height:39px;gap:3px;padding:4px}
+  .blueprint-instance>span{flex-basis:17px;width:17px;height:17px;font-size:10px}
+  .blueprint-instance strong{font-size:7px}
+  .blueprint-node-ops{gap:4px;padding:5px 4px}
+  .blueprint-node-ops strong{font-size:7px}
+  .blueprint-node-ops small{font-size:6px}
+  .cap-panel{padding:16px}
+  .cap-heading h3{margin-top:8px;font-size:20px}
+  .cap-triad{margin:10px 0}
+  .cap-triad article{padding:9px 0}
+  .cap-note{margin-top:10px}
+  .welcome-footer-note{max-width:58%;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-screen,.welcome-frame,.welcome-avatar,.welcome-avatar-orbit,.welcome-intro,.welcome-progress b,.blueprint-topology,.blueprint-route-live,.blueprint-packet{animation:none;transition:none}
+  .blueprint-route-live{stroke-dasharray:none;opacity:.65}
+  .blueprint-packet{display:none}
 }
 
 button:focus:not(:focus-visible),
