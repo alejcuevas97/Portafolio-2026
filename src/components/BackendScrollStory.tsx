@@ -2,16 +2,17 @@ import { useEffect } from 'react'
 import './BackendScrollStory.css'
 
 type Stage = 'slow' | 'index'
+type CanvasSize = { width: number; height: number }
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 
-function drawScene(canvas: HTMLCanvasElement, stage: Stage, progress: number, time: number) {
-  const bounds = canvas.getBoundingClientRect()
-  if (!bounds.width || !bounds.height) return
+function drawScene(canvas: HTMLCanvasElement, size: CanvasSize, stage: Stage, progress: number, time: number) {
+  const { width: canvasWidth, height: canvasHeight } = size
+  if (!canvasWidth || !canvasHeight) return
 
   const ratio = Math.min(window.devicePixelRatio || 1, 1.25)
-  const width = Math.round(bounds.width * ratio)
-  const height = Math.round(bounds.height * ratio)
+  const width = Math.round(canvasWidth * ratio)
+  const height = Math.round(canvasHeight * ratio)
   if (canvas.width !== width || canvas.height !== height) {
     canvas.width = width
     canvas.height = height
@@ -20,19 +21,19 @@ function drawScene(canvas: HTMLCanvasElement, stage: Stage, progress: number, ti
   const context = canvas.getContext('2d')
   if (!context) return
   context.setTransform(ratio, 0, 0, ratio, 0, 0)
-  context.clearRect(0, 0, bounds.width, bounds.height)
+  context.clearRect(0, 0, canvasWidth, canvasHeight)
 
-  const mobile = bounds.width < 640
+  const mobile = canvasWidth < 640
   const lanes = mobile ? 7 : 13
-  const middle = bounds.width * 0.56
+  const middle = canvasWidth * 0.56
 
   for (let lane = 0; lane < lanes; lane += 1) {
-    const y = bounds.height * (0.24 + (lane / Math.max(1, lanes - 1)) * 0.56)
+    const y = canvasHeight * (0.24 + (lane / Math.max(1, lanes - 1)) * 0.56)
     context.beginPath()
 
     if (stage === 'slow') {
-      const queueStart = bounds.width * (0.38 + progress * 0.08)
-      const queueEnd = bounds.width * (0.53 + progress * 0.13)
+      const queueStart = canvasWidth * (0.38 + progress * 0.08)
+      const queueEnd = canvasWidth * (0.53 + progress * 0.13)
       context.moveTo(0, y)
       context.lineTo(queueStart, y)
       context.strokeStyle = 'rgba(226, 105, 99, 0.17)'
@@ -46,11 +47,11 @@ function drawScene(canvas: HTMLCanvasElement, stage: Stage, progress: number, ti
         context.fillRect(x, y - 1.5, 3, 3)
       }
     } else {
-      const offset = ((time * 0.045 + lane * 37) % Math.max(1, bounds.width * 0.72))
-      const bend = y + (lane % 2 === 0 ? -1 : 1) * bounds.height * (0.035 + progress * 0.04)
+      const offset = ((time * 0.045 + lane * 37) % Math.max(1, canvasWidth * 0.72))
+      const bend = y + (lane % 2 === 0 ? -1 : 1) * canvasHeight * (0.035 + progress * 0.04)
       context.moveTo(0, y)
       context.lineTo(middle, y)
-      context.lineTo(bounds.width, bend)
+      context.lineTo(canvasWidth, bend)
       context.strokeStyle = 'rgba(135, 169, 219, 0.16)'
       context.lineWidth = 1
       context.stroke()
@@ -64,7 +65,7 @@ function drawScene(canvas: HTMLCanvasElement, stage: Stage, progress: number, ti
 
   if (stage === 'index') {
     context.fillStyle = 'rgba(142, 176, 226, 0.35)'
-    context.fillRect(middle - 1, bounds.height * 0.19, 2, bounds.height * 0.62)
+    context.fillRect(middle - 1, canvasHeight * 0.19, 2, canvasHeight * 0.62)
   }
 }
 
@@ -86,24 +87,34 @@ function BackendScrollStory() {
     const visible = new Set<Stage>()
     let currentStage: Stage = 'slow'
     let currentProgress = 0
+    const canvasSizes = new Map<HTMLCanvasElement, CanvasSize>()
+    let homeTop = 0
+    let homeHeight = 0
+    let stackTop = 0
+    let stackHeight = 0
     let frameId = 0
     let scrollFrameId = 0
     let lastDraw = 0
     let animationSkipped = false
 
+    const drawCurrentScene = (time: number) => {
+      const canvas = canvases.get(currentStage)!
+      const size = canvasSizes.get(canvas)
+      if (size) drawScene(canvas, size, currentStage, currentProgress, time)
+    }
+
     const updateFromScroll = () => {
       scrollFrameId = 0
       const viewport = window.innerHeight
-      const stackTop = stack.getBoundingClientRect().top
-      const nextStage: Stage = stackTop <= viewport * 0.68 ? 'index' : 'slow'
-      const heroBounds = home.getBoundingClientRect()
+      const stackViewportTop = stackTop - window.scrollY
+      const nextStage: Stage = stackViewportTop <= viewport * 0.68 ? 'index' : 'slow'
       const nextProgress = nextStage === 'slow'
-        ? clamp((heroBounds.height - heroBounds.bottom) / Math.max(1, heroBounds.height * 0.7))
-        : clamp((viewport * 0.68 - stackTop) / Math.max(1, stack.getBoundingClientRect().height * 0.68))
+        ? clamp((window.scrollY - homeTop) / Math.max(1, homeHeight * 0.7))
+        : clamp((viewport * 0.68 - stackViewportTop) / Math.max(1, stackHeight * 0.68))
 
       currentStage = nextStage
       currentProgress = nextProgress
-      drawScene(canvases.get(currentStage)!, currentStage, currentProgress, 0)
+      drawCurrentScene(0)
     }
 
     const scheduleScrollUpdate = () => {
@@ -111,12 +122,22 @@ function BackendScrollStory() {
       scrollFrameId = window.requestAnimationFrame(updateFromScroll)
     }
 
+    const refreshSectionBounds = () => {
+      const scrollY = window.scrollY
+      const homeBounds = home.getBoundingClientRect()
+      const stackBounds = stack.getBoundingClientRect()
+      homeTop = homeBounds.top + scrollY
+      homeHeight = homeBounds.height
+      stackTop = stackBounds.top + scrollY
+      stackHeight = stackBounds.height
+    }
+
     const animate = (now: number) => {
       frameId = 0
       if (document.hidden || reducedMotion.matches || animationSkipped || !visible.has(currentStage)) return
       if (now - lastDraw >= 40) {
         lastDraw = now
-        drawScene(canvases.get(currentStage)!, currentStage, currentProgress, now)
+        drawCurrentScene(now)
       }
       frameId = window.requestAnimationFrame(animate)
     }
@@ -143,13 +164,35 @@ function BackendScrollStory() {
         else visible.delete(targetStage)
       })
       if (visible.has(currentStage)) {
-        drawScene(canvases.get(currentStage)!, currentStage, currentProgress, 0)
+        drawCurrentScene(0)
         startAnimation()
       } else if (frameId) {
         window.cancelAnimationFrame(frameId)
         frameId = 0
       }
     }, { threshold: 0.01 })
+
+    const canvasObserver = new ResizeObserver(entries => {
+      entries.forEach(entry => {
+        canvasSizes.set(entry.target as HTMLCanvasElement, {
+          width: entry.contentRect.width,
+          height: entry.contentRect.height,
+        })
+      })
+      drawCurrentScene(0)
+    })
+    canvases.forEach(canvas => canvasObserver.observe(canvas))
+
+    const sectionObserver = new ResizeObserver(() => {
+      refreshSectionBounds()
+      scheduleScrollUpdate()
+    })
+    document.querySelectorAll('main section').forEach(section => sectionObserver.observe(section))
+    const onResize = () => {
+      refreshSectionBounds()
+      scheduleScrollUpdate()
+    }
+    window.addEventListener('resize', onResize)
 
     observer.observe(home)
     observer.observe(stack)
@@ -178,12 +221,15 @@ function BackendScrollStory() {
     document.addEventListener('visibilitychange', onVisibilityChange)
     reducedMotion.addEventListener('change', onMotionChange)
     window.addEventListener('backend-story-skip', skipAnimation)
+    refreshSectionBounds()
     updateFromScroll()
 
     return () => {
       observer.disconnect()
+      canvasObserver.disconnect()
+      sectionObserver.disconnect()
       window.removeEventListener('scroll', scheduleScrollUpdate)
-      window.removeEventListener('resize', scheduleScrollUpdate)
+      window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', onVisibilityChange)
       reducedMotion.removeEventListener('change', onMotionChange)
       window.removeEventListener('backend-story-skip', skipAnimation)

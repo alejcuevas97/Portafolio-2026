@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import patinpayImage from './assets/patinpay.webp'
-import profileImage from './assets/alejandro-cuevas-profile.jpg'
 import BackendScrollStory from './components/BackendScrollStory'
 import './App.css'
 
+const profileImage = '/images/alejandro-cuevas-profile-320.webp'
+const profileImageSrcSet = '/images/alejandro-cuevas-profile-320.webp 320w, /images/alejandro-cuevas-profile-480.webp 480w'
+const profileImageSizes = '(max-width: 600px) 240px, (max-width: 900px) 260px, 300px'
 const Arrow = () => <span aria-hidden="true">↗</span>
 
 const Icon = ({ name }: { name: string }) => (
@@ -134,7 +136,7 @@ function App() {
   useEffect(() => {
     if (welcome !== 'playing') return
 
-    let remaining = 2600
+    let remaining = 1300
     let startedAt = 0
     let timer = 0
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -174,7 +176,7 @@ function App() {
 
   useEffect(() => {
     if (welcome !== 'exiting') return
-    const timer = window.setTimeout(() => setWelcome('done'), 450)
+    const timer = window.setTimeout(() => setWelcome('done'), 350)
     return () => window.clearTimeout(timer)
   }, [welcome])
 
@@ -211,7 +213,11 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = language
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.isIntersecting && setActiveSection(entry.target.id))
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        setActiveSection(entry.target.id)
+        document.documentElement.dataset.scrollSection = entry.target.id
+      })
     }, { rootMargin: '-35% 0px -55%' })
     document.querySelectorAll('main section[id]').forEach(section => observer.observe(section))
     return () => observer.disconnect()
@@ -261,21 +267,18 @@ function App() {
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
-    if (!sections.length) return
+    const main = document.querySelector('main')
+    if (!sections.length || !main) return
 
     let frame = 0
+    let maxScroll = 1
+    const refreshScrollRange = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+    }
     const updateScrollTrace = () => {
       frame = 0
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
       document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4))
-
-      const viewportAnchor = window.innerHeight * 0.42
-      let active = sections[0].id
-      sections.forEach(section => {
-        if (section.getBoundingClientRect().top <= viewportAnchor) active = section.id
-      })
-      document.documentElement.dataset.scrollSection = active
     }
 
     const schedule = () => {
@@ -283,13 +286,25 @@ function App() {
       frame = window.requestAnimationFrame(updateScrollTrace)
     }
 
+    const onResize = () => {
+      refreshScrollRange()
+      schedule()
+    }
+
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    const resizeObserver = new ResizeObserver(() => {
+      refreshScrollRange()
+      schedule()
+    })
+    resizeObserver.observe(main)
+    window.addEventListener('resize', onResize)
+    refreshScrollRange()
     updateScrollTrace()
 
     return () => {
       window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('resize', onResize)
+      resizeObserver.disconnect()
       if (frame) window.cancelAnimationFrame(frame)
     }
   }, [language])
@@ -320,7 +335,7 @@ function App() {
             <div className="welcome-identity">
               <div className="welcome-avatar" aria-label="Alejandro Cuevas">
                 <div className="welcome-avatar-orbit" />
-                <img src={profileImage} alt="Alejandro Cuevas" width="300" height="300" fetchPriority="high" />
+                <img src={profileImage} srcSet={profileImageSrcSet} sizes={profileImageSizes} alt="Alejandro Cuevas" width="300" height="300" fetchPriority="high" />
               </div>
               <div className="welcome-intro">
                 <p className="welcome-eyebrow"><span />{language === 'es' ? 'Backend Engineering' : 'Backend Engineering'}</p>
@@ -369,7 +384,7 @@ function App() {
             <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
           </div>
           <aside className="hero-portrait" aria-label={language === 'es' ? 'Perfil profesional de Alejandro Cuevas' : 'Alejandro Cuevas professional profile'}>
-            <img src={profileImage} alt={language === 'es' ? 'Alejandro Cuevas, desarrollador backend' : 'Alejandro Cuevas, backend developer'} width="640" height="640" fetchPriority="high" />
+            <img src={profileImage} srcSet={profileImageSrcSet} sizes={profileImageSizes} alt={language === 'es' ? 'Alejandro Cuevas, desarrollador backend' : 'Alejandro Cuevas, backend developer'} width="480" height="480" />
             <div className="hero-portrait-caption">
               <span>{language === 'es' ? 'INGENIERÍA BACKEND' : 'BACKEND ENGINEERING'}</span>
               <strong>Python <i /> Django <i /> APIs</strong>

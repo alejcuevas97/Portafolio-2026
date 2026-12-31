@@ -12,6 +12,30 @@
     <meta name="color-scheme" content="light" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f6f2" />
+    <link rel="preload" as="image" href="/images/alejandro-cuevas-profile-320.webp" fetchpriority="high" />
+    <style>
+      :root{font-family:Inter,"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+      *{box-sizing:border-box}
+      html{background:#f7f6f2}
+      body{margin:0;min-width:0;background:#100f0e}
+      #root{min-height:100vh}
+      .welcome-screen{position:fixed;z-index:100;inset:0;overflow-y:auto;padding:clamp(20px,3vh,36px) clamp(20px,4vw,64px);color:#20232a;background:#f7f6f2;isolation:isolate}
+      html[data-theme="dark"] .welcome-screen{color:#f0f2f7;background:#090b10}
+      .welcome-frame{width:min(1480px,100%);min-height:calc(100dvh - clamp(40px,6vh,72px));margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,2.4vh,28px)}
+      .welcome-profile{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
+      .welcome-topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(49,67,87,.14)}
+      .welcome-brand{display:flex;align-items:center;gap:12px;color:#687383;font-size:11px;font-weight:600;letter-spacing:.1em}
+      .welcome-brand .brand-mark{color:#20232a}
+      .welcome-skip{min-height:40px;padding:0 14px;border:1px solid rgba(47,79,160,.32);border-radius:8px;background:rgba(47,79,160,.06);color:#263d6d;font:600 12px/1 Inter,"Avenir Next","Segoe UI",system-ui,sans-serif}
+      .welcome-identity{align-self:center;justify-self:center;width:min(760px,86vw);display:grid;grid-template-columns:300px 1fr;align-items:center;gap:clamp(36px,6vw,82px)}
+      .welcome-avatar{position:relative;width:300px;height:300px;border:1px solid rgba(47,79,160,.2);border-radius:50%;background:#e9edf5;overflow:hidden}
+      .welcome-avatar>img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:50%;object-fit:cover;object-position:center 18%}
+      .welcome-intro h1{margin:0;color:#20232a;font-size:clamp(46px,6vw,78px);line-height:1.04;letter-spacing:-.055em}
+      .welcome-intro>p:last-child{max-width:420px;margin:14px 0 0;color:#596271;font-size:clamp(16px,1.6vw,21px);line-height:1.45}
+      .welcome-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;border-top:1px solid rgba(49,67,87,.14)}
+      @media(max-width:600px){.welcome-screen{padding:17px 14px}.welcome-frame{min-height:calc(100dvh - 34px);gap:16px}.welcome-profile{min-height:calc(100dvh - 34px)}.welcome-identity{width:100%;grid-template-columns:150px 1fr;gap:22px}.welcome-avatar{width:150px;height:150px}.welcome-avatar>img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}.welcome-intro h1{font-size:clamp(26px,7.4vw,34px)}.welcome-intro>p:last-child{font-size:13px}.welcome-brand{grid-column:1/-1;font-size:9px}.welcome-footer{gap:10px}}
+      @media(max-width:480px){.welcome-identity{grid-template-columns:1fr;justify-items:center;gap:20px;text-align:center}.welcome-intro{width:100%}.welcome-eyebrow{justify-content:center}.welcome-intro>p:last-child{margin-inline:auto}}
+    </style>
     <meta name="description" content="Alejandro Cuevas — Backend Developer especializado en Python, Django y arquitecturas preparadas para producción." />
     <meta name="keywords" content="Backend Developer, Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Alejandro Cuevas" />
     <meta property="og:title" content="Alejandro Cuevas — Backend Developer" />
