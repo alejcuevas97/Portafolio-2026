@@ -18,20 +18,20 @@ const ArchitectureDiagram = () => (
   <div className="architecture" aria-label="Backend architecture diagram">
     <div className="arch-grid" />
     <div className="arch-main">
-      <div className="arch-node"><span className="node-dot" /> Client</div>
-      <div className="arch-arrow">↓</div>
-      <div className="arch-node"><span className="node-code">&lt;/&gt;</span> REST API</div>
-      <div className="arch-arrow">↓</div>
-      <button className="arch-node active" type="button"><span className="django-mark">dj</span> Django / DRF</button>
-      <div className="arch-arrow">↓</div>
-      <div className="arch-node"><span className="node-gear">⚙</span> Business Logic</div>
-      <div className="arch-arrow">↓</div>
-      <div className="arch-bottom"><div className="arch-node postgres"><span>♢</span> PostgreSQL</div><div className="arch-node celery"><span>C</span> Celery</div></div>
+      <div className="arch-node flow-node flow-client"><span className="node-dot" /> Client</div>
+      <div className="arch-arrow flow-arrow flow-arrow-1"><span>↓</span><i className="flow-packet" /></div>
+      <div className="arch-node flow-node flow-api"><span className="node-code">&lt;/&gt;</span> REST API</div>
+      <div className="arch-arrow flow-arrow flow-arrow-2"><span>↓</span><i className="flow-packet" /></div>
+      <button className="arch-node active flow-node flow-django" type="button"><span className="django-mark">dj</span> Django / DRF</button>
+      <div className="arch-arrow flow-arrow flow-arrow-3"><span>↓</span><i className="flow-packet" /></div>
+      <div className="arch-node flow-node flow-business"><span className="node-gear">⚙</span> Business Logic</div>
+      <div className="arch-arrow flow-arrow flow-arrow-4"><span>↓</span><i className="flow-packet" /></div>
+      <div className="arch-bottom"><div className="arch-node postgres flow-node flow-postgres"><span>♢</span> PostgreSQL</div><div className="arch-node celery flow-node flow-celery"><span>C</span> Celery</div></div>
     </div>
     <div className="arch-side">
-      <div className="arch-node"><span className="redis-mark">◆</span> Redis</div>
-      <div className="arch-arrow">↓</div>
-      <div className="arch-node">⌛ Background Tasks</div>
+      <div className="arch-node flow-node flow-redis"><span className="redis-mark">◆</span> Redis</div>
+      <div className="arch-arrow flow-arrow flow-arrow-async"><span>↓</span><i className="flow-packet" /></div>
+      <div className="arch-node flow-node flow-tasks">⌛ Background Tasks</div>
     </div>
   </div>
 )
@@ -137,6 +137,29 @@ function App() {
   }, [language])
 
   useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(target => target.classList.add('is-visible'))
+      return
+    }
+
+    document.documentElement.classList.add('scroll-reveal-ready')
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+
+    targets.forEach(target => observer.observe(target))
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('scroll-reveal-ready')
+    }
+  }, [language])
+
+  useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
@@ -182,29 +205,29 @@ function App() {
         </section>
 
         <section className="philosophy section" id="about">
-          <div className="section-heading"><p className="kicker">{t.philosophyKicker}</p><h2>{t.philosophyTitle}</h2></div>
+          <div className="section-heading" data-reveal><p className="kicker">{t.philosophyKicker}</p><h2>{t.philosophyTitle}</h2></div>
           <div className="principles">
             {[
               ['01', 'layers', t.principles[0][0], t.principles[0][1]],
               ['02', 'api', t.principles[1][0], t.principles[1][1]],
               ['03', 'clock', t.principles[2][0], t.principles[2][1]],
               ['04', 'shield', t.principles[3][0], t.principles[3][1]],
-            ].map(([num, icon, title, text]) => <article className="principle" key={num}><div className="principle-top"><span>{num}</span><Icon name={icon} /></div><h3>{title}</h3><p>{text}</p></article>)}
+            ].map(([num, icon, title, text]) => <article className="principle" data-reveal key={num}><div className="principle-top"><span>{num}</span><Icon name={icon} /></div><h3>{title}</h3><p>{text}</p></article>)}
           </div>
         </section>
 
         <section className="case-study section" id="projects">
-          <a className="back-link" href="#home">{t.back}</a>
+          <a className="back-link" href="#home" data-reveal>{t.back}</a>
           <div className="case-layout">
-            <div className="case-copy">
+            <div className="case-copy" data-reveal>
               <p className="kicker">{t.caseKicker}</p>
               <h2><strong>PATINPAY</strong> — {t.caseTitle}</h2>
               <p>{t.caseDescription}</p>
               <div className="tags"><span>Python</span><span>Django</span><span>React</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>Docker</span><span>GitHub Actions</span><span>CI/CD</span><span>Grafana</span><span>Loki</span><span>Prometheus</span><span>Tempo</span></div>
             </div>
-            <div className="patinpay-mark"><img src={patinpayImage} alt="Competidores de patinaje representando PATINPAY" width="812" height="768" loading="lazy" decoding="async" /></div>
+            <div className="patinpay-mark" data-reveal><img src={patinpayImage} alt="Competidores de patinaje representando PATINPAY" width="812" height="768" loading="lazy" decoding="async" /></div>
           </div>
-          <div className="case-grid">
+          <div className="case-grid" data-reveal>
             <aside className="case-index">
               {t.caseIndex.map(([icon, title, text]) => <article key={title}><Icon name={icon}/><div><h3>{title}</h3><p>{text}</p></div></article>)}
             </aside>
@@ -218,47 +241,47 @@ function App() {
               <div className="system-services"><div>♢<span>PostgreSQL</span></div><div className="redis-service">◆<span>Redis</span></div><div>C<span>Celery</span></div></div>
             </div>
           </div>
-          <div className="case-foot"><div><strong>{t.integrations}</strong><p>{t.integrationText}</p></div><div><strong>{t.infrastructure}</strong><p>{t.infrastructureText}</p></div><a className="button primary" href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div>
+          <div className="case-foot" data-reveal><div><strong>{t.integrations}</strong><p>{t.integrationText}</p></div><div><strong>{t.infrastructure}</strong><p>{t.infrastructureText}</p></div><a className="button primary" href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div>
         </section>
 
         <section className="lab section" id="lab">
-          <div className="lab-heading"><div><p className="kicker">{t.labKicker}</p><h2>{t.labTitle}</h2></div><a href="#lab">{t.labIntro} <Arrow /></a></div>
+          <div className="lab-heading" data-reveal><div><p className="kicker">{t.labKicker}</p><h2>{t.labTitle}</h2></div><a href="#lab">{t.labIntro} <Arrow /></a></div>
           <div className="articles">
-            {t.labArticles.map(([category, title, time], index) => <article className="article-card" key={title}><div className="code-preview"><div className="code-dots"><i/><i/><i/></div><pre><code>{index === 0 ? 'class TaskViewSet:\n    queryset = Task.objects.all()' : index === 1 ? '@shared_task\ndef notify_user(user_id):\n    send_notification(user_id)' : 'SELECT * FROM systems\nWHERE status = \'production\';'}</code></pre></div><div className="article-meta"><span>{category}</span><span>{language === 'es' ? `${time} de lectura` : `${time} read`}</span></div><h3>{title}</h3><a href="#lab">{t.read} <Arrow /></a></article>)}
+            {t.labArticles.map(([category, title, time], index) => <article className="article-card" data-reveal key={title}><div className="code-preview"><div className="code-dots"><i/><i/><i/></div><pre><code>{index === 0 ? 'class TaskViewSet:\n    queryset = Task.objects.all()' : index === 1 ? '@shared_task\ndef notify_user(user_id):\n    send_notification(user_id)' : 'SELECT * FROM systems\nWHERE status = \'production\';'}</code></pre></div><div className="article-meta"><span>{category}</span><span>{language === 'es' ? `${time} de lectura` : `${time} read`}</span></div><h3>{title}</h3><a href="#lab">{t.read} <Arrow /></a></article>)}
           </div>
         </section>
 
         <section className="stack section" id="stack">
-          <div className="section-heading"><p className="kicker">{t.stackKicker}</p><h2>{t.stackTitle}</h2><p>{t.stackDescription}</p></div>
+          <div className="section-heading" data-reveal><p className="kicker">{t.stackKicker}</p><h2>{t.stackTitle}</h2><p>{t.stackDescription}</p></div>
           <div className="stack-grid">
-            {t.stackGroups.map(([title, items]) => <article key={title}><h3>{title}</h3><div className="stack-items">{Array.from(items).map(item => <span key={item}>{item}</span>)}</div></article>)}
+            {t.stackGroups.map(([title, items]) => <article data-reveal key={title}><h3>{title}</h3><div className="stack-items">{Array.from(items).map(item => <span key={item}>{item}</span>)}</div></article>)}
           </div>
         </section>
 
         <section className="certificates section" id="certificates">
-          <div className="section-heading"><p className="kicker">{t.certificateKicker}</p><h2>{t.certificateTitle}</h2></div>
+          <div className="section-heading" data-reveal><p className="kicker">{t.certificateKicker}</p><h2>{t.certificateTitle}</h2></div>
           <div className="certificate-list">
             {[
               ['Python Django Full Stack Development: Build Modern Web App', 'Sayman Creative Institute', '/certificates/UC-ff9c7bc7-aa59-42e1-b4d4-5887b3f7aacb.pdf'],
               ['Maestría en JavaScript: Desde Principiante Hasta Experto', 'Lubutech Dev', '/certificates/UC-ea1c6779-cc13-4410-bfb7-6b35bbeb6673.pdf'],
               ['SQL: Creación de Bases de Datos (De cero a profesional)', 'DataBoosters Academy', '/certificates/UC-767b4f26-a81a-4d0d-a103-9e37741bc955.pdf'],
               ['Máster en Diseño Web con Inteligencia Artificial 2026', 'Renato Jesús Yacolca Neyra', '/certificates/UC-3d4ec921-7592-45e3-ba2e-654bae1f694e.pdf'],
-            ].map(([title, issuer, pdf]) => <a className="certificate-link" href={pdf} target="_blank" rel="noreferrer" key={title}><span><strong>{title}</strong><small>{issuer}</small></span><b>{t.viewCertificate} <Arrow /></b></a>)}
+            ].map(([title, issuer, pdf]) => <a className="certificate-link" data-reveal href={pdf} target="_blank" rel="noreferrer" key={title}><span><strong>{title}</strong><small>{issuer}</small></span><b>{t.viewCertificate} <Arrow /></b></a>)}
           </div>
         </section>
 
         <section className="experience section" id="experience">
-          <div className="section-heading"><p className="kicker">{t.experienceKicker}</p><h2>{t.experienceTitle}</h2></div>
-          <article className="experience-card"><div className="experience-role"><span className="role-dot"/><div><h3>PATINPAY</h3><p>{t.experiencePatinpayRole}</p></div></div><div className="experience-copy"><p>{t.experiencePatinpayDescription}</p><ul>{t.experiencePatinpayItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
-          <article className="experience-card"><div className="experience-role"><span className="role-dot"/><div><h3>FariTurs</h3><p>{t.experienceFaritursRole}</p></div></div><div className="experience-copy"><p>{t.experienceFaritursDescription}</p><ul>{t.experienceFaritursItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://fariturs.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
+          <div className="section-heading" data-reveal><p className="kicker">{t.experienceKicker}</p><h2>{t.experienceTitle}</h2></div>
+          <article className="experience-card" data-reveal><div className="experience-role"><span className="role-dot"/><div><h3>PATINPAY</h3><p>{t.experiencePatinpayRole}</p></div></div><div className="experience-copy"><p>{t.experiencePatinpayDescription}</p><ul>{t.experiencePatinpayItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
+          <article className="experience-card" data-reveal><div className="experience-role"><span className="role-dot"/><div><h3>FariTurs</h3><p>{t.experienceFaritursRole}</p></div></div><div className="experience-copy"><p>{t.experienceFaritursDescription}</p><ul>{t.experienceFaritursItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://fariturs.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
         </section>
 
         <section className="contact section" id="contact">
-          <div className="contact-grid"><div><p className="kicker">{t.contactKicker}</p><h2>{t.contactTitle}</h2><p>{t.contactDescription}</p>          <div className="contact-links"><a href="https://linkedin.com/in/alejandro-cuevas" target="_blank" rel="noreferrer">in <span>LinkedIn</span></a><a href="https://github.com/alejcuevas97" target="_blank" rel="noreferrer">⌘ <span>GitHub</span></a><a href="mailto:alejcuevas97@gmail.com">@ <span>Email</span></a></div><a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span>↓</span></a></div><div className="contact-cta"><h2>{t.ctaTitle}</h2><p>{t.ctaDescription}</p><div className="availability"><span/> {t.availability}</div><a className="email-link" href="mailto:alejcuevas97@gmail.com">{t.contact} <Arrow /></a></div></div>
+          <div className="contact-grid"><div data-reveal><p className="kicker">{t.contactKicker}</p><h2>{t.contactTitle}</h2><p>{t.contactDescription}</p>          <div className="contact-links"><a href="https://linkedin.com/in/alejandro-cuevas" target="_blank" rel="noreferrer">in <span>LinkedIn</span></a><a href="https://github.com/alejcuevas97" target="_blank" rel="noreferrer">⌘ <span>GitHub</span></a><a href="mailto:alejcuevas97@gmail.com">@ <span>Email</span></a></div><a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span>↓</span></a></div><div className="contact-cta" data-reveal><h2>{t.ctaTitle}</h2><p>{t.ctaDescription}</p><div className="availability"><span/> {t.availability}</div><a className="email-link" href="mailto:alejcuevas97@gmail.com">{t.contact} <Arrow /></a></div></div>
         </section>
       </main>
 
-      <footer><a className="brand" href="#home"><span className="brand-mark">AC</span><span>Alejandro Cuevas</span></a><p>{t.footerText}</p><span>© 2026</span></footer>
+      <footer data-reveal><a className="brand" href="#home"><span className="brand-mark">AC</span><span>Alejandro Cuevas</span></a><p>{t.footerText}</p><span>© 2026</span></footer>
     </>
   )
 }
