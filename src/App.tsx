@@ -16,125 +16,6 @@ const Icon = ({ name }: { name: string }) => (
   </svg>
 )
 
-const WelcomeArchitecture = ({ language }: { language: 'es' | 'en' }) => {
-  const text = language === 'es'
-    ? {
-        title: 'Arquitectura backend, de extremo a extremo',
-        caption: 'TOPOLOGÍA DE REFERENCIA · CONCEPTUAL',
-        client: 'Clientes web / API',
-        edge: 'DNS · CDN · WAF',
-        proxy: 'Reverse proxy',
-        proxyDetail: 'TLS · enrutamiento',
-        balancer: 'Balanceador L7',
-        balancerDetail: 'Health checks · límites',
-        app: 'Pool de aplicación · Django / DRF',
-        instance: 'API',
-        data: 'Persistencia y trabajo asíncrono',
-        primary: 'PostgreSQL · primario',
-        replica: 'Réplica de lectura',
-        broker: 'Redis · caché / broker',
-        worker: 'Celery · workers',
-        observability: 'Observabilidad',
-        telemetry: 'Métricas · logs · trazas',
-        delivery: 'Entrega',
-        pipeline: 'CI/CD · contenedores',
-        capTitle: 'El teorema CAP',
-        capIntro: 'Ante una partición de red, un sistema distribuido debe priorizar:',
-        consistency: 'Consistencia',
-        consistencyText: 'Lecturas coherentes entre nodos.',
-        availability: 'Disponibilidad',
-        availabilityText: 'Responder a cada solicitud.',
-        partition: 'Tolerancia a particiones',
-        partitionText: 'Seguir operando ante fallos de comunicación.',
-        capNote: 'La elección entre consistencia y disponibilidad depende del dominio y sus garantías; no existe una combinación universal.',
-        flow: 'Flujo de solicitud y procesamiento asíncrono',
-        status: 'FLUJO DE SOLICITUD · REFERENCIA',
-      }
-    : {
-        title: 'End-to-end backend architecture',
-        caption: 'REFERENCE TOPOLOGY · CONCEPTUAL',
-        client: 'Web / API clients',
-        edge: 'DNS · CDN · WAF',
-        proxy: 'Reverse proxy',
-        proxyDetail: 'TLS · routing',
-        balancer: 'Layer 7 load balancer',
-        balancerDetail: 'Health checks · rate limits',
-        app: 'Application pool · Django / DRF',
-        instance: 'API',
-        data: 'Persistence & asynchronous work',
-        primary: 'PostgreSQL · primary',
-        replica: 'Read replica',
-        broker: 'Redis · cache / broker',
-        worker: 'Celery · workers',
-        observability: 'Observability',
-        telemetry: 'Metrics · logs · traces',
-        delivery: 'Delivery',
-        pipeline: 'CI/CD · containers',
-        capTitle: 'The CAP theorem',
-        capIntro: 'When a network partition occurs, a distributed system must prioritize:',
-        consistency: 'Consistency',
-        consistencyText: 'Coherent reads across nodes.',
-        availability: 'Availability',
-        availabilityText: 'Responding to every request.',
-        partition: 'Partition tolerance',
-        partitionText: 'Continue despite communication failures.',
-        capNote: 'The consistency-versus-availability trade-off depends on domain guarantees; there is no universal choice.',
-        flow: 'Request and asynchronous-processing flow',
-        status: 'REQUEST FLOW · REFERENCE',
-      }
-
-  return (
-    <section className="welcome-blueprint" aria-label={text.title}>
-      <div className="blueprint-topline">
-        <h2>{text.title}</h2>
-        <span>{text.caption}</span>
-      </div>
-      <div className="blueprint-layout">
-        <div className="blueprint-topology" role="img" aria-label={text.flow}>
-          <svg className="blueprint-routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path className="blueprint-route" d="M20 11H43 M50 17V23 M50 34V39 M50 49V55 M50 67V73 M50 82V89 M36 65C33 72 27 73 24 78 M64 65C67 72 73 73 76 78" />
-            <path className="blueprint-route blueprint-route-live" d="M20 11H43 M50 17V23 M50 34V39 M50 49V55 M50 67V73 M64 65C67 72 73 73 76 78" />
-            <circle className="blueprint-packet" r="1"><animateMotion dur="2.8s" repeatCount="indefinite" path="M20 11H43 M50 17V23 M50 34V39 M50 49V55 M50 67V73" /></circle>
-            <circle className="blueprint-packet blueprint-packet-async" r="1"><animateMotion begin="1.4s" dur="2.8s" repeatCount="indefinite" path="M64 65C67 72 73 73 76 78" /></circle>
-          </svg>
-          <div className="blueprint-layer blueprint-entry">
-            <div className="blueprint-node"><span>◎</span><strong>{text.client}</strong></div>
-            <div className="blueprint-node blueprint-node-accent"><span>◉</span><strong>{text.edge}</strong></div>
-          </div>
-          <div className="blueprint-layer blueprint-routing">
-            <div className="blueprint-node"><span>N</span><strong>{text.proxy}<small>{text.proxyDetail}</small></strong></div>
-            <div className="blueprint-node blueprint-node-accent"><span>⇄</span><strong>{text.balancer}<small>{text.balancerDetail}</small></strong></div>
-          </div>
-          <div className="blueprint-layer blueprint-app">
-            <div className="blueprint-layer-title">{text.app}</div>
-            {[1, 2, 3].map(instance => <div className="blueprint-instance" key={instance}><span>dj</span><strong>{text.instance} 0{instance}</strong></div>)}
-          </div>
-          <div className="blueprint-layer blueprint-data">
-            <div className="blueprint-layer-title">{text.data}</div>
-            <div className="blueprint-node blueprint-node-db"><span>♢</span><strong>{text.primary}</strong></div>
-            <div className="blueprint-node blueprint-node-db"><span>↳</span><strong>{text.replica}</strong></div>
-            <div className="blueprint-node blueprint-node-cache"><span>◆</span><strong>{text.broker}</strong></div>
-          </div>
-          <div className="blueprint-layer blueprint-ops">
-            <div className="blueprint-node blueprint-node-ops"><span>◌</span><strong>{text.observability}<small>{text.telemetry}</small></strong></div>
-            <div className="blueprint-node blueprint-node-ops"><span>⌘</span><strong>{text.delivery}<small>{text.pipeline}</small></strong></div>
-            <div className="blueprint-node blueprint-node-worker"><span>C</span><strong>{text.worker}</strong></div>
-          </div>
-        </div>
-        <aside className="cap-panel">
-          <div className="cap-heading"><span>01 / DISTRIBUTED SYSTEMS</span><h3>{text.capTitle}</h3><p>{text.capIntro}</p></div>
-          <div className="cap-triad">
-            <article><b>C</b><div><strong>{text.consistency}</strong><small>{text.consistencyText}</small></div></article>
-            <article><b>A</b><div><strong>{text.availability}</strong><small>{text.availabilityText}</small></div></article>
-            <article><b>P</b><div><strong>{text.partition}</strong><small>{text.partitionText}</small></div></article>
-          </div>
-          <p className="cap-note">{text.capNote}</p>
-        </aside>
-      </div>
-    </section>
-  )
-}
-
 type Language = 'es' | 'en'
 type Theme = 'dark' | 'light'
 
@@ -225,7 +106,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('language') === 'en' ? 'en' : 'es'))
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('theme') === 'light' ? 'light' : 'light'))
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'))
   const [welcome, setWelcome] = useState<'playing' | 'exiting' | 'done'>(() => (
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'playing'
   ))
@@ -372,7 +253,10 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
     localStorage.setItem('theme', theme)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0d12' : '#f7f6f2')
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
   }, [theme])
 
   useEffect(() => {
@@ -419,8 +303,8 @@ function App() {
   const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
 
   const nav = [
-    ['home', t.home], ['projects', t.projects], ['lab', t.lab],
-    ['stack', t.stack], ['certificates', t.certificates], ['experience', t.experience], ['about', t.about],
+    ['home', t.home], ['stack', t.stack], ['about', t.about], ['projects', t.projects],
+    ['lab', t.lab], ['certificates', t.certificates], ['experience', t.experience],
   ]
 
   return (
@@ -483,10 +367,16 @@ function App() {
               <a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span aria-hidden="true">↓</span></a>
               <a className="story-skip-link" href="#stack" onClick={() => window.dispatchEvent(new Event('backend-story-skip'))}>{t.skipStory} ↓</a>
             </div>
-            <div className="tech-row" aria-label="Primary technologies"><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
+            <div className="tech-row" aria-label={language === 'es' ? 'Tecnologías principales' : 'Primary technologies'}><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
             <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
           </div>
-          <div className="hero-architecture"><WelcomeArchitecture language={language} /></div>
+          <aside className="hero-portrait" aria-label={language === 'es' ? 'Perfil profesional de Alejandro Cuevas' : 'Alejandro Cuevas professional profile'}>
+            <img src={profileImage} alt={language === 'es' ? 'Alejandro Cuevas, desarrollador backend' : 'Alejandro Cuevas, backend developer'} width="640" height="640" fetchPriority="high" />
+            <div className="hero-portrait-caption">
+              <span>{language === 'es' ? 'INGENIERÍA BACKEND' : 'BACKEND ENGINEERING'}</span>
+              <strong>Python <i /> Django <i /> APIs</strong>
+            </div>
+          </aside>
         </section>
 
         <section className="stack section" id="stack">
