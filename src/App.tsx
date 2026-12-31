@@ -16,23 +16,54 @@ const Icon = ({ name }: { name: string }) => (
 )
 
 const ArchitectureDiagram = () => (
-  <div className="architecture" aria-label="Backend architecture diagram">
+  <div className="architecture senior-architecture" role="group" aria-label="Production backend architecture">
     <div className="arch-grid" />
-    <div className="arch-main">
-      <div className="arch-node flow-node flow-client"><span className="node-dot" /> Client</div>
-      <div className="arch-arrow flow-arrow flow-arrow-1"><span>↓</span><i className="flow-packet" /></div>
-      <div className="arch-node flow-node flow-api"><span className="node-code">&lt;/&gt;</span> REST API</div>
-      <div className="arch-arrow flow-arrow flow-arrow-2"><span>↓</span><i className="flow-packet" /></div>
-      <button className="arch-node active flow-node flow-django" type="button"><span className="django-mark">dj</span> Django / DRF</button>
-      <div className="arch-arrow flow-arrow flow-arrow-3"><span>↓</span><i className="flow-packet" /></div>
-      <div className="arch-node flow-node flow-business"><span className="node-gear">⚙</span> Business Logic</div>
-      <div className="arch-arrow flow-arrow flow-arrow-4"><span>↓</span><i className="flow-packet" /></div>
-      <div className="arch-bottom"><div className="arch-node postgres flow-node flow-postgres"><span>♢</span> PostgreSQL</div><div className="arch-node celery flow-node flow-celery"><span>C</span> Celery</div></div>
+    <div className="senior-arch-header">
+      <div><span className="senior-arch-status" /> <span>Production architecture</span></div>
+      <span className="senior-arch-status-text">SYSTEM / 01</span>
     </div>
-    <div className="arch-side">
-      <div className="arch-node flow-node flow-redis"><span className="redis-mark">◆</span> Redis</div>
-      <div className="arch-arrow flow-arrow flow-arrow-async"><span>↓</span><i className="flow-packet" /></div>
-      <div className="arch-node flow-node flow-tasks">⌛ Background Tasks</div>
+
+    <div className="senior-arch-body">
+      <svg className="senior-arch-flow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path className="senior-arch-flow-track" d="M15 22V62 M23 62C34 62 34 22 43 22 M52 28V53 M59 62C71 62 69 22 78 22 M59 24C73 24 70 43 78 43 M84 49V62" />
+        <path className="senior-arch-flow-pulse senior-arch-flow-main" d="M15 22V62 M23 62C34 62 34 22 43 22 M52 28V53 M59 62C71 62 69 22 78 22" />
+        <path className="senior-arch-flow-pulse senior-arch-flow-async" d="M59 24C73 24 70 43 78 43 M84 49V62" />
+        <circle className="senior-arch-packet" r="1.4"><animateMotion dur="4.8s" repeatCount="indefinite" path="M15 22V62" /></circle>
+        <circle className="senior-arch-packet" r="1.4"><animateMotion begin=".45s" dur="4.8s" repeatCount="indefinite" path="M23 62C34 62 34 22 43 22" /></circle>
+        <circle className="senior-arch-packet" r="1.4"><animateMotion begin=".9s" dur="4.8s" repeatCount="indefinite" path="M52 28V53" /></circle>
+        <circle className="senior-arch-packet" r="1.4"><animateMotion begin="1.8s" dur="4.8s" repeatCount="indefinite" path="M59 62C71 62 69 22 78 22" /></circle>
+        <circle className="senior-arch-packet" r="1.4"><animateMotion begin="2.7s" dur="4.8s" repeatCount="indefinite" path="M59 24C73 24 70 43 78 43" /></circle>
+        <circle className="senior-arch-packet" r="1.4"><animateMotion begin="3.3s" dur="4.8s" repeatCount="indefinite" path="M84 49V62" /></circle>
+      </svg>
+      <div className="senior-arch-column senior-arch-edge">
+        <span className="senior-arch-label">01 · EDGE</span>
+        <div className="senior-arch-node senior-arch-client flow-node flow-client"><span className="node-dot" /><div><strong>Web & API clients</strong><small>Validated requests</small></div></div>
+        <div className="senior-arch-arrow"><span>HTTPS</span><i /></div>
+        <div className="senior-arch-node flow-node flow-api"><span className="node-code">&lt;/&gt;</span><div><strong>API Gateway</strong><small>Routing · auth · validation</small></div></div>
+      </div>
+
+      <div className="senior-arch-column senior-arch-core">
+        <span className="senior-arch-label">02 · APPLICATION</span>
+        <div className="senior-arch-node senior-arch-django flow-node flow-django"><span className="django-mark">dj</span><div><strong>Django / DRF</strong><small>Domain services & REST APIs</small></div></div>
+        <div className="senior-arch-services">
+          <div className="senior-arch-service flow-node flow-business"><span>01</span><strong>Business logic</strong></div>
+          <div className="senior-arch-service flow-node"><span>02</span><strong>Data access</strong></div>
+          <div className="senior-arch-service flow-node flow-tasks"><span>03</span><strong>Integrations</strong></div>
+        </div>
+      </div>
+
+      <div className="senior-arch-column senior-arch-data">
+        <span className="senior-arch-label">03 · DATA & ASYNC</span>
+        <div className="senior-arch-node flow-node flow-postgres"><span>♢</span><div><strong>PostgreSQL</strong><small>Persistent data</small></div></div>
+        <div className="senior-arch-node senior-arch-redis flow-node flow-redis"><span>◆</span><div><strong>Redis</strong><small>Cache · broker</small></div></div>
+        <div className="senior-arch-node senior-arch-celery flow-node flow-celery"><span>C</span><div><strong>Celery</strong><small>Background jobs</small></div></div>
+      </div>
+    </div>
+
+    <div className="senior-arch-footer">
+      <div><span>CI/CD</span><strong>GitHub Actions</strong></div>
+      <div><span>RUNTIME</span><strong>Docker</strong></div>
+      <div><span>OBSERVABILITY</span><strong>Grafana · Loki · Tempo</strong></div>
     </div>
   </div>
 )
