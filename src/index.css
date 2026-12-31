@@ -1,23 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
 
 :root {
-  font-family: Inter, system-ui, sans-serif;
-  color: #dfe5f1;
-  background: #09090b;
+  font-family: Satoshi, 'Avenir Next', Inter, system-ui, sans-serif;
+  color: #ecebe8;
+  background: #100f0e;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --lime: #78f64a;
-  --blue: #7a8cff;
-  --cyan: #66b6ff;
-  --muted: #9ba3b4;
-  --line: rgba(164, 174, 205, .13);
+  --lime: #2f4fa0;
+  --blue: #8fa9e0;
+  --cyan: #a3b6e7;
+  --muted: #a19e97;
+  --line: rgba(228, 224, 214, .12);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-body { margin: 0; min-width: 320px; background: #09090b; }
-button, a { font: inherit; }
+body { margin: 0; min-width: 0; background: #100f0e; font-size: 17px; line-height: 1.6; }
+button, a, input, textarea, select { font-family: Satoshi, 'Avenir Next', Inter, system-ui, sans-serif; }
+code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 a { color: inherit; }
 button { cursor: pointer; }
 ::selection { background: rgba(120, 246, 74, .25); }
