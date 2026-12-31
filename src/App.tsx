@@ -149,11 +149,22 @@ function App() {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return
         entry.target.classList.add('is-visible')
+        entry.target.closest('.section')?.classList.add('is-visible')
         observer.unobserve(entry.target)
       })
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
 
-    targets.forEach(target => observer.observe(target))
+    targets.forEach((target, index) => {
+      const group = target.closest('.principles, .articles, .stack-grid, .certificate-list, .case-layout, .experience-card')
+      if (group) {
+        const siblings = Array.from(group.querySelectorAll<HTMLElement>('[data-reveal]'))
+        const position = Math.max(0, siblings.indexOf(target))
+        target.style.setProperty('--reveal-delay', `${Math.min(position * 70, 280)}ms`)
+      } else {
+        target.style.setProperty('--reveal-delay', `${(index % 3) * 70}ms`)
+      }
+      observer.observe(target)
+    })
     return () => {
       observer.disconnect()
       document.documentElement.classList.remove('scroll-reveal-ready')
@@ -164,6 +175,41 @@ function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
+    if (!sections.length) return
+
+    let frame = 0
+    const updateScrollTrace = () => {
+      frame = 0
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4))
+
+      const viewportAnchor = window.innerHeight * 0.42
+      let active = sections[0].id
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top <= viewportAnchor) active = section.id
+      })
+      document.documentElement.dataset.scrollSection = active
+    }
+
+    const schedule = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(updateScrollTrace)
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    updateScrollTrace()
+
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [language])
 
   const closeMenu = () => setMenuOpen(false)
   const changeLanguage = (next: Language) => {
@@ -180,6 +226,17 @@ function App() {
 
   return (
     <>
+      <div className="scroll-trace" aria-hidden="true">
+        <span className="scroll-trace-progress" />
+        <span className="scroll-trace-node scroll-trace-node-home" />
+        <span className="scroll-trace-node scroll-trace-node-stack" />
+        <span className="scroll-trace-node scroll-trace-node-about" />
+        <span className="scroll-trace-node scroll-trace-node-projects" />
+        <span className="scroll-trace-node scroll-trace-node-lab" />
+        <span className="scroll-trace-node scroll-trace-node-certificates" />
+        <span className="scroll-trace-node scroll-trace-node-experience" />
+        <span className="scroll-trace-node scroll-trace-node-contact" />
+      </div>
       <header className="header">
         <a className="brand" href="#home" aria-label="Alejandro Cuevas"><span className="brand-mark">AC</span><span>Alejandro Cuevas</span></a>
         <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{t.menu}</button>
