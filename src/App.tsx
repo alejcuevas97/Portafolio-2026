@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import patinpayImage from './assets/patinpay.webp'
+import BackendScrollStory from './components/BackendScrollStory'
 import './App.css'
 
 const Arrow = () => <span aria-hidden="true">↗</span>
@@ -43,7 +44,7 @@ const copy = {
   es: {
     menu: 'Menú', contact: 'Contacto', home: 'Inicio', projects: 'Proyectos', lab: 'Laboratorio', stack: 'Tecnologías', certificates: 'Certificados', experience: 'Experiencia', about: 'Perfil',
     switchToDark: 'Cambiar a modo oscuro', switchToLight: 'Cambiar a modo claro',
-    role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV',
+    role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV', skipStory: 'Saltar animación', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
     philosophyKicker: 'Principios de ingeniería', philosophyTitle: 'Cómo diseño software',
     principles: [
       ['Arquitectura Backend', 'Arquitectura organizada, separación de responsabilidades y código mantenible.'], ['Ingeniería de APIs', 'APIs REST, autenticación, validación y comunicación entre sistemas.'], ['Procesamiento Asíncrono', 'Procesamiento en segundo plano con Redis y Celery.'], ['Ingeniería de Producción', 'Docker, CI/CD, despliegues y observabilidad.'],
@@ -82,7 +83,7 @@ const copy = {
   en: {
     menu: 'Menu', contact: 'Contact', home: 'Home', projects: 'Projects', lab: 'Backend Lab', stack: 'Tech Stack', certificates: 'Certificates', experience: 'Experience', about: 'About',
     switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
-    role: 'Backend Developer', headline: ['Engineering', 'reliable backend', 'systems.'], description: 'I build backend applications, APIs and integrations with Python and Django, focusing on architecture, maintainability and production-ready solutions.', explore: 'Explore projects', cv: 'Download CV',
+    role: 'Backend Developer', headline: ['Engineering', 'reliable backend', 'systems.'], description: 'I build backend applications, APIs and integrations with Python and Django, focusing on architecture, maintainability and production-ready solutions.', explore: 'Explore projects', cv: 'Download CV', skipStory: 'Skip animation', indexLog: 'Illustrative scenario: index created · sequential scan → indexed lookup. This does not describe a change in PATINPAY or any other project.',
     philosophyKicker: 'Engineering principles', philosophyTitle: 'How I engineer software',
     principles: [
       ['Backend Architecture', 'Organized architecture, separation of concerns and maintainable code.'], ['API Engineering', 'REST APIs, authentication, validation and communication between systems.'], ['Asynchronous Processing', 'Background processing with Redis and Celery.'], ['Production Engineering', 'Docker, CI/CD, deployments and observability.'],
@@ -124,7 +125,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('language') === 'en' ? 'en' : 'es'))
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'))
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('theme') === 'light' ? 'light' : 'light'))
   const t = copy[language]
 
   useEffect(() => {
@@ -187,9 +188,11 @@ function App() {
         </nav>
         <div className="header-actions"><div className="language-switch" aria-label="Language"><button type="button" className={language === 'es' ? 'active' : ''} onClick={() => changeLanguage('es')}>ES</button><span>/</span><button type="button" className={language === 'en' ? 'active' : ''} onClick={() => changeLanguage('en')}>EN</button></div><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark} aria-pressed={theme === 'dark'} title={theme === 'dark' ? t.switchToLight : t.switchToDark}>{theme === 'dark' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>}</button><a className="contact-button" href="#contact" onClick={closeMenu}>{t.contact} <Arrow /></a></div>
       </header>
+      <BackendScrollStory />
 
       <main>
         <section className="hero-section" id="home">
+          <canvas className="backend-story-canvas" data-story-canvas="slow" aria-hidden="true" />
           <div className="hero-copy">
             <p className="eyebrow"><span /> {t.role}</p>
             <h1>{t.headline[0]}<br />{t.headline[1]}<br /><em>{t.headline[2]}</em></h1>
@@ -197,11 +200,21 @@ function App() {
             <div className="hero-actions">
               <a className="button primary" href="#projects">{t.explore} <Arrow /></a>
               <a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span aria-hidden="true">↓</span></a>
+              <a className="story-skip-link" href="#stack" onClick={() => window.dispatchEvent(new Event('backend-story-skip'))}>{t.skipStory} ↓</a>
             </div>
             <div className="tech-row" aria-label="Primary technologies"><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
             <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
           </div>
           <ArchitectureDiagram />
+        </section>
+
+        <section className="stack section" id="stack">
+          <canvas className="backend-story-canvas" data-story-canvas="index" aria-hidden="true" />
+          <div className="section-heading" data-reveal><p className="kicker">{t.stackKicker}</p><h2>{t.stackTitle}</h2><p>{t.stackDescription}</p></div>
+          <div className="stack-grid">
+            {t.stackGroups.map(([title, items]) => <article data-reveal key={title}><h3>{title}</h3><div className="stack-items">{Array.from(items).map(item => <span key={item}>{item}</span>)}</div></article>)}
+          </div>
+          <p className="backend-index-log"><i aria-hidden="true" />{t.indexLog}</p>
         </section>
 
         <section className="philosophy section" id="about">
@@ -248,13 +261,6 @@ function App() {
           <div className="lab-heading" data-reveal><div><p className="kicker">{t.labKicker}</p><h2>{t.labTitle}</h2></div><a href="#lab">{t.labIntro} <Arrow /></a></div>
           <div className="articles">
             {t.labArticles.map(([category, title, time], index) => <article className="article-card" data-reveal key={title}><div className="code-preview"><div className="code-dots"><i/><i/><i/></div><pre><code>{index === 0 ? 'class TaskViewSet:\n    queryset = Task.objects.all()' : index === 1 ? '@shared_task\ndef notify_user(user_id):\n    send_notification(user_id)' : 'SELECT * FROM systems\nWHERE status = \'production\';'}</code></pre></div><div className="article-meta"><span>{category}</span><span>{language === 'es' ? `${time} de lectura` : `${time} read`}</span></div><h3>{title}</h3><a href="#lab">{t.read} <Arrow /></a></article>)}
-          </div>
-        </section>
-
-        <section className="stack section" id="stack">
-          <div className="section-heading" data-reveal><p className="kicker">{t.stackKicker}</p><h2>{t.stackTitle}</h2><p>{t.stackDescription}</p></div>
-          <div className="stack-grid">
-            {t.stackGroups.map(([title, items]) => <article data-reveal key={title}><h3>{title}</h3><div className="stack-items">{Array.from(items).map(item => <span key={item}>{item}</span>)}</div></article>)}
           </div>
         </section>
 
