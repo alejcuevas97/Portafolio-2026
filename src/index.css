@@ -22,5 +22,5 @@ button, a, input, textarea, select { font-family: Satoshi, 'Avenir Next', Inter,
 code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 a { color: inherit; }
 button { cursor: pointer; }
-::selection { background: rgba(120, 246, 74, .25); }
+::selection { background: rgba(47, 79, 160, .3); }
 #root { min-height: 100vh; }

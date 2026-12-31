@@ -1,21 +1,31 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <link rel="alternate icon" href="/favicon.svg?v=3" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#100f0e" />
+    <meta name="theme-color" content="#f7f6f2" />
     <meta name="description" content="Alejandro Cuevas — Backend Developer especializado en Python, Django y arquitecturas preparadas para producción." />
     <meta name="keywords" content="Backend Developer, Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Alejandro Cuevas" />
     <meta property="og:title" content="Alejandro Cuevas — Backend Developer" />
-    <meta property="og:description" content="Engineering reliable backend systems with Python and Django." />
+    <meta property="og:description" content="Desarrollador Backend especializado en Python, Django y sistemas preparados para producción." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://alejandrocuevas.dev/" />
+    <meta property="og:url" content="https://alejandrocuevas.dev/" />
     <title>Alejandro Cuevas — Backend Developer</title>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Alejandro Cuevas González","jobTitle":"Full Stack Developer","email":"alejcuevas97@gmail.com","url":"https://portafolio-propio.onrender.com","sameAs":["https://github.com/alejcuevas97","https://linkedin.com/in/alejandro-cuevas"],"knowsAbout":["Python","Django","Django REST Framework","FastAPI","PostgreSQL","MySQL","React","Docker","GitHub Actions","Redis","Celery"]}
+      {"@context":"https://schema.org","@type":"Person","name":"Alejandro Cuevas González","jobTitle":"Backend Developer","email":"alejcuevas97@gmail.com","url":"https://alejandrocuevas.dev","sameAs":["https://github.com/alejcuevas97","https://linkedin.com/in/alejandro-cuevas"],"knowsAbout":["Python","Django","Django REST Framework","FastAPI","PostgreSQL","MySQL","React","Docker","GitHub Actions","Redis","Celery"]}
     </script>
   </head>
   <body>

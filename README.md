@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# Portafolio de Alejandro Cuevas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sitio estático desarrollado con React, TypeScript y Vite, preparado para Cloudflare Pages.
 
-Currently, two official plugins are available:
+## Publicación en Cloudflare Pages
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Crea un proyecto de Pages conectado al repositorio con estos valores:
 
-## React Compiler
+- Comando de build: `npm run build`
+- Directorio de salida: `dist`
+- Directorio raíz: `/`
+- Versión de Node.js: `22.16.0` (fijada también en `.node-version`)
+- Variable de entorno `SITE_URL`: origen HTTPS público final, por ejemplo `https://tu-dominio.com`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El build genera `sitemap.xml` y `robots.txt` con la URL configurada. Si no se define `SITE_URL`, utiliza `https://alejandrocuevas.dev`.
 
-## Expanding the Oxlint configuration
+Cloudflare Pages toma `public/_headers` para aplicar cabeceras de seguridad y caché de un año a los assets con hash de Vite. No se requieren Pages Functions ni servidor.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Validación local
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run build
+npm run preview
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

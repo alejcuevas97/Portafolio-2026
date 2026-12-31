@@ -202,7 +202,7 @@ function App() {
               <p>{t.caseDescription}</p>
               <div className="tags"><span>Python</span><span>Django</span><span>React</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>Docker</span><span>GitHub Actions</span><span>CI/CD</span><span>Grafana</span><span>Loki</span><span>Prometheus</span><span>Tempo</span></div>
             </div>
-            <div className="patinpay-mark"><img src={patinpayImage} alt="Competidores de patinaje representando PATINPAY" loading="lazy" /></div>
+            <div className="patinpay-mark"><img src={patinpayImage} alt="Competidores de patinaje representando PATINPAY" width="812" height="768" loading="lazy" decoding="async" /></div>
           </div>
           <div className="case-grid">
             <aside className="case-index">
