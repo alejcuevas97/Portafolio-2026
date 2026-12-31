@@ -1,8 +1,5 @@
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
-
 :root {
-  font-family: Satoshi, 'Avenir Next', Inter, system-ui, sans-serif;
+  font-family: Inter, 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: #ecebe8;
   background: #100f0e;
   font-synthesis: none;
@@ -18,7 +15,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 body { margin: 0; min-width: 0; background: #100f0e; font-size: 17px; line-height: 1.6; }
-button, a, input, textarea, select { font-family: Satoshi, 'Avenir Next', Inter, system-ui, sans-serif; }
+button, a, input, textarea, select { font-family: Inter, 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif; }
 code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 a { color: inherit; }
 button { cursor: pointer; }

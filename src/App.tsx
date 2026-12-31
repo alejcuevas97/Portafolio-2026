@@ -24,7 +24,7 @@ const copy = {
     menu: 'Menú', contact: 'Contacto', home: 'Inicio', projects: 'Proyectos', lab: 'Laboratorio', stack: 'Tecnologías', certificates: 'Certificados', experience: 'Experiencia', about: 'Perfil',
     welcomeKicker: 'ALEJANDRO CUEVAS · BACKEND ENGINEERING', welcomeTitle: 'Sistemas que resisten la complejidad.', welcomeDescription: 'Arquitectura, tráfico, datos y decisiones distribuidas: una vista conceptual de cómo fluye un backend moderno.', welcomeSkip: 'Entrar al portafolio', welcomeStatus: 'ARQUITECTURA CONCEPTUAL',
     switchToDark: 'Cambiar a modo oscuro', switchToLight: 'Cambiar a modo claro',
-    role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV', skipStory: 'Saltar animación', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
+    role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
     philosophyKicker: 'Principios de ingeniería', philosophyTitle: 'Cómo diseño software',
     principles: [
       ['Arquitectura Backend', 'Arquitectura organizada, separación de responsabilidades y código mantenible.'], ['Ingeniería de APIs', 'APIs REST, autenticación, validación y comunicación entre sistemas.'], ['Procesamiento Asíncrono', 'Procesamiento en segundo plano con Redis y Celery.'], ['Ingeniería de Producción', 'Docker, CI/CD, despliegues y observabilidad.'],
@@ -134,7 +134,7 @@ function App() {
   useEffect(() => {
     if (welcome !== 'playing') return
 
-    let remaining = 4200
+    let remaining = 2600
     let startedAt = 0
     let timer = 0
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -174,7 +174,7 @@ function App() {
 
   useEffect(() => {
     if (welcome !== 'exiting') return
-    const timer = window.setTimeout(() => setWelcome('done'), 700)
+    const timer = window.setTimeout(() => setWelcome('done'), 450)
     return () => window.clearTimeout(timer)
   }, [welcome])
 
@@ -321,7 +321,6 @@ function App() {
               <div className="welcome-avatar" aria-label="Alejandro Cuevas">
                 <div className="welcome-avatar-orbit" />
                 <img src={profileImage} alt="Alejandro Cuevas" width="300" height="300" fetchPriority="high" />
-                <small>{language === 'es' ? 'Perfil técnico' : 'Technical profile'}</small>
               </div>
               <div className="welcome-intro">
                 <p className="welcome-eyebrow"><span />{language === 'es' ? 'Backend Engineering' : 'Backend Engineering'}</p>
@@ -365,7 +364,6 @@ function App() {
             <div className="hero-actions">
               <a className="button primary" href="#projects">{t.explore} <Arrow /></a>
               <a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span aria-hidden="true">↓</span></a>
-              <a className="story-skip-link" href="#stack" onClick={() => window.dispatchEvent(new Event('backend-story-skip'))}>{t.skipStory} ↓</a>
             </div>
             <div className="tech-row" aria-label={language === 'es' ? 'Tecnologías principales' : 'Primary technologies'}><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
             <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
