@@ -24,7 +24,7 @@ type Theme = 'dark' | 'light'
 const copy = {
   es: {
     menu: 'Menú', contact: 'Contacto', home: 'Inicio', projects: 'Proyectos', lab: 'Laboratorio', stack: 'Tecnologías', certificates: 'Certificados', experience: 'Experiencia', about: 'Perfil',
-    welcomeKicker: 'ALEJANDRO CUEVAS · BACKEND ENGINEERING', welcomeTitle: 'Sistemas que resisten la complejidad.', welcomeDescription: 'Arquitectura, tráfico, datos y decisiones distribuidas: una vista conceptual de cómo fluye un backend moderno.', welcomeSkip: 'Entrar al portafolio', welcomeStatus: 'ARQUITECTURA CONCEPTUAL',
+    welcomeKicker: 'ALEJANDRO CUEVAS GONZÁLEZ · BACKEND ENGINEERING', welcomeTitle: 'Sistemas que resisten la complejidad.', welcomeDescription: 'Arquitectura, tráfico, datos y decisiones distribuidas: una vista conceptual de cómo fluye un backend moderno.', welcomeSkip: 'Entrar al portafolio', welcomeStatus: 'ARQUITECTURA CONCEPTUAL',
     switchToDark: 'Cambiar a modo oscuro', switchToLight: 'Cambiar a modo claro',
     role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
     philosophyKicker: 'Principios de ingeniería', philosophyTitle: 'Cómo diseño software',
@@ -60,11 +60,11 @@ const copy = {
     experienceKicker: 'Trayectoria profesional', experienceTitle: 'Experiencia',
     experiencePatinpayRole: 'Proyectista y desarrollador · Proyecto propio', experiencePatinpayDescription: 'Diseñé y desarrollé una plataforma SaaS de gestión de eventos de cero a producción.', experiencePatinpayItems: ['Backend con Django REST Framework y autenticación JWT con roles.', 'Frontend React/Vite/PWA, pagos, webhooks y control de acceso por QR.', 'Integración de LiveKit para streaming y despliegue con Cloudflare.'],
     experienceFaritursRole: 'Proyecto web · React y TypeScript', experienceFaritursDescription: 'Desarrollo de una landing bilingüe para un servicio de transporte turístico privado en Cuba.', experienceFaritursItems: ['Interfaz responsive construida con React, TypeScript, Vite y Tailwind CSS.', 'Experiencia en español e inglés con información de excursiones y solicitudes de viaje.'],
-    contactKicker: 'Contacto', contactTitle: 'Hola, soy Alejandro Cuevas.', contactDescription: 'Desarrollador Backend especializado en Python y Django. Construyo sistemas fiables, APIs robustas y soluciones mantenibles.', ctaTitle: 'Construyamos algo fiable.', ctaDescription: 'Disponible para colaborar en proyectos backend, APIs y plataformas SaaS.', availability: 'Disponible para nuevas oportunidades', footerText: 'Ingeniería backend y sistemas fiables.',
+    contactKicker: 'Contacto', contactTitle: 'Hola, soy Alejandro Cuevas González.', contactDescription: 'Desarrollador Backend especializado en Python y Django. Construyo sistemas fiables, APIs robustas y soluciones mantenibles.', ctaTitle: 'Construyamos algo fiable.', ctaDescription: 'Disponible para colaborar en proyectos backend, APIs y plataformas SaaS.', availability: 'Disponible para nuevas oportunidades', footerText: 'Ingeniería backend y sistemas fiables.',
   },
   en: {
     menu: 'Menu', contact: 'Contact', home: 'Home', projects: 'Projects', lab: 'Backend Lab', stack: 'Tech Stack', certificates: 'Certificates', experience: 'Experience', about: 'About',
-    welcomeKicker: 'ALEJANDRO CUEVAS · BACKEND ENGINEERING', welcomeTitle: 'Systems built for complexity.', welcomeDescription: 'Architecture, traffic, data, and distributed decisions: a conceptual view of how a modern backend flows.', welcomeSkip: 'Enter portfolio', welcomeStatus: 'CONCEPTUAL ARCHITECTURE',
+    welcomeKicker: 'ALEJANDRO CUEVAS GONZÁLEZ · BACKEND ENGINEERING', welcomeTitle: 'Systems built for complexity.', welcomeDescription: 'Architecture, traffic, data, and distributed decisions: a conceptual view of how a modern backend flows.', welcomeSkip: 'Enter portfolio', welcomeStatus: 'CONCEPTUAL ARCHITECTURE',
     switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
     role: 'Backend Developer', headline: ['Engineering', 'reliable backend', 'systems.'], description: 'I build backend applications, APIs and integrations with Python and Django, focusing on architecture, maintainability and production-ready solutions.', explore: 'Explore projects', cv: 'Download CV', skipStory: 'Skip animation', indexLog: 'Illustrative scenario: index created · sequential scan → indexed lookup. This does not describe a change in PATINPAY or any other project.',
     philosophyKicker: 'Engineering principles', philosophyTitle: 'How I engineer software',
@@ -100,7 +100,7 @@ const copy = {
     experienceKicker: 'Professional journey', experienceTitle: 'Experience',
     experiencePatinpayRole: 'Designer and developer · Personal project', experiencePatinpayDescription: 'I designed and developed a SaaS event management platform from scratch to production.', experiencePatinpayItems: ['Backend with Django REST Framework and JWT role-based authentication.', 'React/Vite/PWA frontend, payments, webhooks and QR-based access control.', 'LiveKit integration for streaming and Cloudflare deployment.'],
     experienceFaritursRole: 'Web project · React & TypeScript', experienceFaritursDescription: 'Development of a bilingual landing page for a private tourist transport service in Cuba.', experienceFaritursItems: ['Responsive interface built with React, TypeScript, Vite and Tailwind CSS.', 'Spanish and English experience with excursion information and trip requests.'],
-    contactKicker: 'Get in touch', contactTitle: "Hi, I'm Alejandro Cuevas.", contactDescription: 'Backend Developer specialized in Python and Django. I build reliable systems, robust APIs and maintainable solutions.', ctaTitle: "Let's build something reliable.", ctaDescription: 'Available to collaborate on backend projects, APIs and SaaS platforms.', availability: 'Available for new opportunities', footerText: 'Backend engineering & reliable systems.',
+    contactKicker: 'Get in touch', contactTitle: "Hi, I'm Alejandro Cuevas González.", contactDescription: 'Backend Developer specialized in Python and Django. I build reliable systems, robust APIs and maintainable solutions.', ctaTitle: "Let's build something reliable.", ctaDescription: 'Available to collaborate on backend projects, APIs and SaaS platforms.', availability: 'Available for new opportunities', footerText: 'Backend engineering & reliable systems.',
   },
 } as const
 
@@ -136,7 +136,7 @@ function App() {
   useEffect(() => {
     if (welcome !== 'playing') return
 
-    let remaining = 1300
+    let remaining = 3600
     let startedAt = 0
     let timer = 0
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -176,7 +176,7 @@ function App() {
 
   useEffect(() => {
     if (welcome !== 'exiting') return
-    const timer = window.setTimeout(() => setWelcome('done'), 350)
+    const timer = window.setTimeout(() => setWelcome('done'), 750)
     return () => window.clearTimeout(timer)
   }, [welcome])
 
@@ -326,6 +326,9 @@ function App() {
     <>
       {welcomeVisible && (
         <div className={`welcome-screen${welcome === 'exiting' ? ' is-exiting' : ''}`} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+          <div className="welcome-backdrop" aria-hidden="true">
+            <img src={profileImage} srcSet={profileImageSrcSet} sizes="100vw" alt="" width="480" height="480" fetchPriority="high" />
+          </div>
           <div className="intro-grid" aria-hidden="true"><span /><span /><span /></div>
           <div className="welcome-frame welcome-profile">
             <div className="welcome-topbar">
@@ -333,13 +336,13 @@ function App() {
               <button ref={welcomeSkipRef} className="welcome-skip" type="button" onClick={() => setWelcome('exiting')}>{t.welcomeSkip}<span aria-hidden="true">↗</span></button>
             </div>
             <div className="welcome-identity">
-              <div className="welcome-avatar" aria-label="Alejandro Cuevas">
+              <div className="welcome-avatar" aria-label="Alejandro Cuevas González">
                 <div className="welcome-avatar-orbit" />
-                <img src={profileImage} srcSet={profileImageSrcSet} sizes={profileImageSizes} alt="Alejandro Cuevas" width="300" height="300" fetchPriority="high" />
+                <img src={profileImage} srcSet={profileImageSrcSet} sizes={profileImageSizes} alt="Alejandro Cuevas González" width="300" height="300" fetchPriority="high" />
               </div>
               <div className="welcome-intro">
                 <p className="welcome-eyebrow"><span />{language === 'es' ? 'Backend Engineering' : 'Backend Engineering'}</p>
-                <h1 id="welcome-title">Alejandro Cuevas</h1>
+                <h1 id="welcome-title">Alejandro Cuevas González</h1>
                 <p>{language === 'es' ? 'Diseño APIs, datos y sistemas preparados para evolucionar.' : 'I design APIs, data, and systems prepared to evolve.'}</p>
               </div>
             </div>
@@ -360,7 +363,7 @@ function App() {
         <span className="scroll-trace-node scroll-trace-node-contact" />
       </div>
       <header className="header">
-        <a className="brand" href="#home" aria-label="Alejandro Cuevas"><span className="brand-mark">AC</span><span>Alejandro Cuevas</span></a>
+        <a className="brand" href="#home" aria-label="Alejandro Cuevas González"><span className="brand-mark">AC</span><span>Alejandro Cuevas González</span></a>
         <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{t.menu}</button>
         <nav id="main-nav" className={menuOpen ? 'nav open' : 'nav'} aria-label="Primary navigation">
           {nav.map(([id, label]) => <a key={id} className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
@@ -372,6 +375,13 @@ function App() {
       <main>
         <section className="hero-section" id="home">
           <canvas className="backend-story-canvas" data-story-canvas="slow" aria-hidden="true" />
+          <aside className="hero-portrait" aria-label={language === 'es' ? 'Perfil profesional de Alejandro Cuevas González' : 'Alejandro Cuevas González professional profile'}>
+            <img src={profileImage} srcSet={profileImageSrcSet} sizes="(max-width: 900px) 100vw, 72vw" alt="" width="480" height="480" fetchPriority="high" />
+            <div className="hero-portrait-caption">
+              <span>{language === 'es' ? 'INGENIERÍA BACKEND' : 'BACKEND ENGINEERING'}</span>
+              <strong>Python <i /> Django <i /> APIs</strong>
+            </div>
+          </aside>
           <div className="hero-copy">
             <p className="eyebrow"><span /> {t.role}</p>
             <h1>{t.headline[0]}<br />{t.headline[1]}<br /><em>{t.headline[2]}</em></h1>
@@ -383,13 +393,6 @@ function App() {
             <div className="tech-row" aria-label={language === 'es' ? 'Tecnologías principales' : 'Primary technologies'}><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
             <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
           </div>
-          <aside className="hero-portrait" aria-label={language === 'es' ? 'Perfil profesional de Alejandro Cuevas' : 'Alejandro Cuevas professional profile'}>
-            <img src={profileImage} srcSet={profileImageSrcSet} sizes={profileImageSizes} alt={language === 'es' ? 'Alejandro Cuevas, desarrollador backend' : 'Alejandro Cuevas, backend developer'} width="480" height="480" />
-            <div className="hero-portrait-caption">
-              <span>{language === 'es' ? 'INGENIERÍA BACKEND' : 'BACKEND ENGINEERING'}</span>
-              <strong>Python <i /> Django <i /> APIs</strong>
-            </div>
-          </aside>
         </section>
 
         <section className="stack section" id="stack">
@@ -471,7 +474,7 @@ function App() {
         </section>
       </main>
 
-      <footer data-reveal><a className="brand" href="#home"><span className="brand-mark">AC</span><span>Alejandro Cuevas</span></a><p>{t.footerText}</p><span>© 2026</span></footer>
+      <footer data-reveal><a className="brand" href="#home"><span className="brand-mark">AC</span><span>Alejandro Cuevas González</span></a><p>{t.footerText}</p><span>© 2026</span></footer>
       </div>
     </>
   )
