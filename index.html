@@ -14,25 +14,6 @@
       html{background:#1d1d1d}
       body{margin:0;min-width:0;background:#1d1d1d}
       #root{min-height:100vh}
-      .welcome-screen{position:fixed;z-index:100;inset:0;overflow-y:auto;padding:clamp(20px,3vh,36px) clamp(20px,4vw,64px);color:#d9d9d9;background:#1d1d1d;isolation:isolate}
-      html[data-theme="light"] .welcome-screen{color:#1d1d1d;background:#d9d9d9}
-      .welcome-frame{width:min(1480px,100%);min-height:calc(100dvh - clamp(40px,6vh,72px));margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,2.4vh,28px)}
-      .welcome-profile{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
-      .welcome-topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(174,174,174,.28)}
-      .welcome-brand{display:flex;align-items:center;gap:12px;color:#adadad;font-size:11px;font-weight:600;letter-spacing:.1em}
-      .welcome-brand .brand-mark{color:#d9d9d9}
-      .welcome-skip{min-height:40px;padding:0 14px;border:1px solid rgba(217,217,217,.42);border-radius:8px;background:rgba(217,217,217,.08);color:#d9d9d9;font:600 12px/1 Inter,"Avenir Next","Segoe UI",system-ui,sans-serif}
-      .welcome-identity{align-self:center;justify-self:center;width:min(760px,86vw);display:grid;grid-template-columns:300px 1fr;align-items:center;gap:clamp(36px,6vw,82px)}
-      .welcome-avatar{position:relative;width:300px;height:300px;border:1px solid rgba(217,217,217,.32);border-radius:50%;background:#292929;overflow:hidden}
-      .welcome-avatar>img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:50%;object-fit:cover;object-position:center 18%}
-      .welcome-intro h1{margin:0;color:#d9d9d9;font-size:clamp(46px,6vw,78px);line-height:1.04;letter-spacing:-.055em}
-      .welcome-intro>p:last-child{max-width:420px;margin:14px 0 0;color:#adadad;font-size:clamp(16px,1.6vw,21px);line-height:1.45}
-      .welcome-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;border-top:1px solid rgba(174,174,174,.28)}
-      html[data-theme="light"] .welcome-brand .brand-mark,html[data-theme="light"] .welcome-intro h1{color:#1d1d1d}
-      html[data-theme="light"] .welcome-brand,html[data-theme="light"] .welcome-intro>p:last-child{color:#636363}
-      html[data-theme="light"] .welcome-topbar,html[data-theme="light"] .welcome-footer{border-color:#aeaeae}
-      @media(max-width:600px){.welcome-screen{padding:17px 14px}.welcome-frame{min-height:calc(100dvh - 34px);gap:16px}.welcome-profile{min-height:calc(100dvh - 34px)}.welcome-identity{width:100%;grid-template-columns:150px 1fr;gap:22px}.welcome-avatar{width:150px;height:150px}.welcome-avatar>img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}.welcome-intro h1{font-size:clamp(26px,7.4vw,34px)}.welcome-intro>p:last-child{font-size:13px}.welcome-brand{grid-column:1/-1;font-size:9px}.welcome-footer{gap:10px}}
-      @media(max-width:480px){.welcome-identity{grid-template-columns:1fr;justify-items:center;gap:20px;text-align:center}.welcome-intro{width:100%}.welcome-eyebrow{justify-content:center}.welcome-intro>p:last-child{margin-inline:auto}}
     </style>
     <meta name="description" content="Alejandro Cuevas González — Software Engineer backend-focused especializado en Python, Django y sistemas preparados para producción." />
     <meta name="keywords" content="Backend Developer, Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Alejandro Cuevas González" />
