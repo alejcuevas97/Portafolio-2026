@@ -36,14 +36,14 @@ function drawScene(canvas: HTMLCanvasElement, size: CanvasSize, stage: Stage, pr
       const queueEnd = canvasWidth * (0.53 + progress * 0.13)
       context.moveTo(0, y)
       context.lineTo(queueStart, y)
-      context.strokeStyle = 'rgba(226, 105, 99, 0.17)'
+      context.strokeStyle = 'rgba(217, 217, 217, 0.12)'
       context.lineWidth = 1
       context.stroke()
 
       for (let item = 0; item < 4; item += 1) {
         const x = queueStart + ((item * 13 + lane * 5) % Math.max(16, queueEnd - queueStart))
         const pulse = 0.55 + Math.sin(time * 0.003 + lane + item) * 0.12
-        context.fillStyle = `rgba(238, 119, 111, ${pulse})`
+        context.fillStyle = `rgba(217, 217, 217, ${pulse * 0.52})`
         context.fillRect(x, y - 1.5, 3, 3)
       }
     } else {
@@ -52,19 +52,19 @@ function drawScene(canvas: HTMLCanvasElement, size: CanvasSize, stage: Stage, pr
       context.moveTo(0, y)
       context.lineTo(middle, y)
       context.lineTo(canvasWidth, bend)
-      context.strokeStyle = 'rgba(135, 169, 219, 0.16)'
+      context.strokeStyle = 'rgba(217, 217, 217, 0.14)'
       context.lineWidth = 1
       context.stroke()
 
       context.beginPath()
       context.arc(offset, y, 2, 0, Math.PI * 2)
-      context.fillStyle = 'rgba(163, 190, 232, 0.72)'
+      context.fillStyle = 'rgba(217, 217, 217, 0.58)'
       context.fill()
     }
   }
 
   if (stage === 'index') {
-    context.fillStyle = 'rgba(142, 176, 226, 0.35)'
+    context.fillStyle = 'rgba(217, 217, 217, 0.26)'
     context.fillRect(middle - 1, canvasHeight * 0.19, 2, canvasHeight * 0.62)
   }
 }
@@ -72,7 +72,7 @@ function drawScene(canvas: HTMLCanvasElement, size: CanvasSize, stage: Stage, pr
 function BackendScrollStory() {
   useEffect(() => {
     const home = document.querySelector<HTMLElement>('#home')
-    const stack = document.querySelector<HTMLElement>('#stack')
+    const stack = document.querySelector<HTMLElement>('#engineering')
     const slowCanvas = document.querySelector<HTMLCanvasElement>('[data-story-canvas="slow"]')
     const indexCanvas = document.querySelector<HTMLCanvasElement>('[data-story-canvas="index"]')
     if (!home || !stack || !slowCanvas || !indexCanvas) {
@@ -159,7 +159,7 @@ function BackendScrollStory() {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const targetStage = entry.target.id === 'stack' ? 'index' : 'slow'
+        const targetStage = entry.target.id === 'engineering' ? 'index' : 'slow'
         if (entry.isIntersecting) visible.add(targetStage)
         else visible.delete(targetStage)
       })

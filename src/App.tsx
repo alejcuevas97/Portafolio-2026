@@ -19,14 +19,12 @@ const Icon = ({ name }: { name: string }) => (
 )
 
 type Language = 'es' | 'en'
-type Theme = 'dark' | 'light'
 
 const copy = {
   es: {
-    menu: 'Menú', contact: 'Contacto', home: 'Inicio', projects: 'Proyectos', lab: 'Laboratorio', stack: 'Tecnologías', certificates: 'Certificados', experience: 'Experiencia', about: 'Perfil',
-    welcomeKicker: 'ALEJANDRO CUEVAS GONZÁLEZ · BACKEND ENGINEERING', welcomeTitle: 'Sistemas que resisten la complejidad.', welcomeDescription: 'Arquitectura, tráfico, datos y decisiones distribuidas: una vista conceptual de cómo fluye un backend moderno.', welcomeSkip: 'Entrar al portafolio', welcomeStatus: 'ARQUITECTURA CONCEPTUAL',
-    switchToDark: 'Cambiar a modo oscuro', switchToLight: 'Cambiar a modo claro',
-    role: 'Desarrollador Backend', headline: ['Ingeniería de', 'sistemas backend', 'fiables.'], description: 'Construyo aplicaciones backend, APIs e integraciones con Python y Django, enfocándome en arquitectura, mantenibilidad y soluciones preparadas para producción.', explore: 'Explorar proyectos', cv: 'Descargar CV', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
+    menu: 'Menú', contact: 'Contacto', home: 'Inicio', about: 'Perfil', engineering: 'Ingeniería', projects: 'Proyectos', experience: 'Experiencia', certificates: 'Certificados', stack: 'Tecnologías',
+    primaryNavigation: 'Navegación principal', languageLabel: 'Idioma', welcomeKicker: 'ALEJANDRO CUEVAS GONZÁLEZ · INGENIERÍA BACKEND', welcomeTitle: 'Sistemas que resisten la complejidad.', welcomeDescription: 'Arquitectura, tráfico, datos y decisiones distribuidas: una vista conceptual de cómo fluye un backend moderno.', welcomeSkip: 'Entrar al portafolio', welcomeStatus: 'ARQUITECTURA CONCEPTUAL', welcomeRole: 'Ingeniería backend', welcomeProgress: 'INICIANDO PORTAFOLIO',
+    role: 'INGENIERO DE SOFTWARE', headline: ['Construyo software', 'que resuelve problemas', 'reales.'], description: 'Ingeniero de software con enfoque backend. Desarrollo aplicaciones, APIs y productos digitales fiables con Python, Django y prácticas modernas de ingeniería.', explore: 'Ver proyectos', cv: 'Descargar CV', indexLog: 'Escenario ilustrativo: índice creado · escaneo secuencial → búsqueda por índice. No describe un cambio en PATINPAY ni en otro proyecto.',
     philosophyKicker: 'Principios de ingeniería', philosophyTitle: 'Cómo diseño software',
     principles: [
       ['Arquitectura Backend', 'Arquitectura organizada, separación de responsabilidades y código mantenible.'], ['Ingeniería de APIs', 'APIs REST, autenticación, validación y comunicación entre sistemas.'], ['Procesamiento Asíncrono', 'Procesamiento en segundo plano con Redis y Celery.'], ['Ingeniería de Producción', 'Docker, CI/CD, despliegues y observabilidad.'],
@@ -39,16 +37,12 @@ const copy = {
       ['clock', 'Procesamiento asíncrono', 'Redis y Celery para tareas de compras y notificaciones.'],
       ['box', 'Base de datos', 'PostgreSQL como motor principal de datos.'],
     ],
+    caseSections: ['Resumen', 'Arquitectura', 'Backend', 'Base de datos', 'Autenticación', 'Procesamiento asíncrono', 'Integraciones', 'CI/CD y observabilidad', 'Aprendizajes'],
+    caseNavigationLabel: 'Secciones del caso de estudio de PATINPAY', architectureGroupLabel: 'Componentes de la arquitectura de PATINPAY', architectureTitleLab: 'Laboratorio de arquitectura · PATINPAY',
+    selectedComponent: 'Componente seleccionado', technology: 'Tecnología', responsibility: 'Responsabilidad', detailDescription: 'Descripción', decisions: 'Decisiones', relations: 'Relaciones',
+    frontendCommunication: 'Interfaz · comunicación con la API', backendBusiness: 'API · lógica de negocio · autenticación', modelsRelations: 'Modelos y relaciones', queuesTasks: 'Colas y tareas asíncronas', infrastructureShort: 'Docker · CI/CD · Observabilidad',
+    projectTypePatinpay: 'Producto completo · Ingeniería backend', projectTypeFariTurs: 'Solución web · Frontend', architectureLabReference: 'Laboratorio de arquitectura',
     architectureTitle: 'Arquitectura del sistema', users: 'Usuarios', webApp: 'Aplicación web', integrations: 'Integraciones', infrastructure: 'Infraestructura y observabilidad', integrationText: 'Resend para notificaciones.', infrastructureText: 'CI/CD, despliegue y observabilidad con Grafana, Loki, Prometheus y Tempo.', website: 'Sitio web',
-    labKicker: 'Base de conocimiento', labTitle: 'Laboratorio Backend', labIntro: 'Artículos técnicos, guías y experimentos', read: 'Leer artículo',
-    labArticles: [
-      ['DRF', 'Construcción de APIs REST con Django REST Framework', '3 min'],
-      ['Celery', 'Tareas en segundo plano con Celery y Redis', '4 min'],
-      ['PostgreSQL', 'Diseño de bases de datos PostgreSQL', '5 min'],
-      ['Django', 'Arquitectura limpia en Django', '6 min'],
-      ['Docker', 'Contenerización de aplicaciones Django', '4 min'],
-      ['Seguridad', 'Autenticación y seguridad de APIs', '5 min'],
-    ],
     stackKicker: 'Herramientas y sistemas', stackTitle: 'Mi stack tecnológico', stackDescription: 'Tecnologías que utilizo para construir sistemas estables y fiables.',
     stackGroups: [
       ['Ingeniería backend', ['Python','Django','Django REST Framework']],
@@ -60,13 +54,12 @@ const copy = {
     experienceKicker: 'Trayectoria profesional', experienceTitle: 'Experiencia',
     experiencePatinpayRole: 'Proyectista y desarrollador · Proyecto propio', experiencePatinpayDescription: 'Diseñé y desarrollé una plataforma SaaS de gestión de eventos de cero a producción.', experiencePatinpayItems: ['Backend con Django REST Framework y autenticación JWT con roles.', 'Frontend React/Vite/PWA, pagos, webhooks y control de acceso por QR.', 'Integración de LiveKit para streaming y despliegue con Cloudflare.'],
     experienceFaritursRole: 'Proyecto web · React y TypeScript', experienceFaritursDescription: 'Desarrollo de una landing bilingüe para un servicio de transporte turístico privado en Cuba.', experienceFaritursItems: ['Interfaz responsive construida con React, TypeScript, Vite y Tailwind CSS.', 'Experiencia en español e inglés con información de excursiones y solicitudes de viaje.'],
-    contactKicker: 'Contacto', contactTitle: 'Hola, soy Alejandro Cuevas González.', contactDescription: 'Desarrollador Backend especializado en Python y Django. Construyo sistemas fiables, APIs robustas y soluciones mantenibles.', ctaTitle: 'Construyamos algo fiable.', ctaDescription: 'Disponible para colaborar en proyectos backend, APIs y plataformas SaaS.', availability: 'Disponible para nuevas oportunidades', footerText: 'Ingeniería backend y sistemas fiables.',
+    contactKicker: 'Contacto', contactTitle: 'Hola, soy Alejandro Cuevas González.', contactDescription: 'Ingeniero de software con enfoque backend, especializado en Python y Django. Construyo aplicaciones, APIs y productos digitales mantenibles.', ctaTitle: '¿Tienes un proyecto desafiante? Hablemos.', ctaDescription: 'Disponible para colaborar en proyectos backend, APIs y plataformas SaaS.', availability: 'Disponible para nuevas oportunidades', footerText: 'Ingeniería de software enfocada en backend y sistemas fiables.',
   },
   en: {
-    menu: 'Menu', contact: 'Contact', home: 'Home', projects: 'Projects', lab: 'Backend Lab', stack: 'Tech Stack', certificates: 'Certificates', experience: 'Experience', about: 'About',
-    welcomeKicker: 'ALEJANDRO CUEVAS GONZÁLEZ · BACKEND ENGINEERING', welcomeTitle: 'Systems built for complexity.', welcomeDescription: 'Architecture, traffic, data, and distributed decisions: a conceptual view of how a modern backend flows.', welcomeSkip: 'Enter portfolio', welcomeStatus: 'CONCEPTUAL ARCHITECTURE',
-    switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
-    role: 'Backend Developer', headline: ['Engineering', 'reliable backend', 'systems.'], description: 'I build backend applications, APIs and integrations with Python and Django, focusing on architecture, maintainability and production-ready solutions.', explore: 'Explore projects', cv: 'Download CV', skipStory: 'Skip animation', indexLog: 'Illustrative scenario: index created · sequential scan → indexed lookup. This does not describe a change in PATINPAY or any other project.',
+    menu: 'Menu', contact: 'Contact', home: 'Home', about: 'About', engineering: 'Engineering', projects: 'Projects', experience: 'Experience', certificates: 'Certificates', stack: 'Stack',
+    primaryNavigation: 'Primary navigation', languageLabel: 'Language', welcomeKicker: 'ALEJANDRO CUEVAS GONZÁLEZ · BACKEND ENGINEERING', welcomeTitle: 'Systems built for complexity.', welcomeDescription: 'Architecture, traffic, data, and distributed decisions: a conceptual view of how a modern backend flows.', welcomeSkip: 'Enter portfolio', welcomeStatus: 'CONCEPTUAL ARCHITECTURE', welcomeRole: 'Backend engineering', welcomeProgress: 'INITIALIZING PORTFOLIO',
+    role: 'SOFTWARE ENGINEER', headline: ['I build software', 'that solves real', 'problems.'], description: 'Backend-focused software engineer building reliable applications, APIs and digital products with Python, Django and modern engineering practices.', explore: 'Explore projects', cv: 'Download CV', skipStory: 'Skip animation', indexLog: 'Illustrative scenario: index created · sequential scan → indexed lookup. This does not describe a change in PATINPAY or any other project.',
     philosophyKicker: 'Engineering principles', philosophyTitle: 'How I engineer software',
     principles: [
       ['Backend Architecture', 'Organized architecture, separation of concerns and maintainable code.'], ['API Engineering', 'REST APIs, authentication, validation and communication between systems.'], ['Asynchronous Processing', 'Background processing with Redis and Celery.'], ['Production Engineering', 'Docker, CI/CD, deployments and observability.'],
@@ -79,16 +72,12 @@ const copy = {
       ['clock', 'Async Processing', 'Redis and Celery for purchase and notification tasks.'],
       ['box', 'Database', 'PostgreSQL as the primary data engine.'],
     ],
+    caseSections: ['Overview', 'Architecture', 'Backend', 'Database', 'Authentication', 'Async Processing', 'Integrations', 'CI/CD & Observability', 'Lessons Learned'],
+    caseNavigationLabel: 'PATINPAY case study sections', architectureGroupLabel: 'PATINPAY architecture components', architectureTitleLab: 'Architecture Lab · PATINPAY',
+    selectedComponent: 'Selected component', technology: 'Technology', responsibility: 'Responsibility', detailDescription: 'Description', decisions: 'Decisions', relations: 'Relations',
+    frontendCommunication: 'UI · API communication', backendBusiness: 'API · business logic · auth', modelsRelations: 'Models & relations', queuesTasks: 'Queues & async tasks', infrastructureShort: 'Docker · CI/CD · Observability',
+    projectTypePatinpay: 'Full product · Backend engineering', projectTypeFariTurs: 'Web solution · Frontend', architectureLabReference: 'Architecture Lab',
     architectureTitle: 'System Architecture', users: 'Users', webApp: 'Web App', integrations: 'Integrations', infrastructure: 'Infrastructure & Observability', integrationText: 'Resend for notifications.', infrastructureText: 'CI/CD, deployment and observability with Grafana, Loki, Prometheus and Tempo.', website: 'Website',
-    labKicker: 'Knowledge base', labTitle: 'Backend Lab', labIntro: 'Technical articles, guides and experiments', read: 'Read article',
-    labArticles: [
-      ['DRF', 'Building REST APIs with Django REST Framework', '3 min'],
-      ['Celery', 'Background Tasks with Celery and Redis', '4 min'],
-      ['PostgreSQL', 'PostgreSQL Database Design', '5 min'],
-      ['Django', 'Clean Architecture in Django', '6 min'],
-      ['Docker', 'Dockerizing Django Applications', '4 min'],
-      ['Security', 'Authentication and API Security', '5 min'],
-    ],
     stackKicker: 'Tools & systems', stackTitle: 'My Tech Stack', stackDescription: 'Technologies I use to build stable and reliable systems.',
     stackGroups: [
       ['Backend Engineering', ['Python','Django','Django REST Framework']],
@@ -100,15 +89,60 @@ const copy = {
     experienceKicker: 'Professional journey', experienceTitle: 'Experience',
     experiencePatinpayRole: 'Designer and developer · Personal project', experiencePatinpayDescription: 'I designed and developed a SaaS event management platform from scratch to production.', experiencePatinpayItems: ['Backend with Django REST Framework and JWT role-based authentication.', 'React/Vite/PWA frontend, payments, webhooks and QR-based access control.', 'LiveKit integration for streaming and Cloudflare deployment.'],
     experienceFaritursRole: 'Web project · React & TypeScript', experienceFaritursDescription: 'Development of a bilingual landing page for a private tourist transport service in Cuba.', experienceFaritursItems: ['Responsive interface built with React, TypeScript, Vite and Tailwind CSS.', 'Spanish and English experience with excursion information and trip requests.'],
-    contactKicker: 'Get in touch', contactTitle: "Hi, I'm Alejandro Cuevas González.", contactDescription: 'Backend Developer specialized in Python and Django. I build reliable systems, robust APIs and maintainable solutions.', ctaTitle: "Let's build something reliable.", ctaDescription: 'Available to collaborate on backend projects, APIs and SaaS platforms.', availability: 'Available for new opportunities', footerText: 'Backend engineering & reliable systems.',
+    contactKicker: 'Get in touch', contactTitle: "Hi, I'm Alejandro Cuevas González.", contactDescription: 'Backend-focused Software Engineer specialized in Python and Django. I build reliable applications, robust APIs and maintainable digital products.', ctaTitle: "Have a challenging project in mind? Let's talk.", ctaDescription: 'Available to collaborate on backend projects, APIs and SaaS platforms.', availability: 'Available for new opportunities', footerText: 'Backend-focused software engineering & reliable systems.',
   },
 } as const
+
+function ArchitectureDetails({ active, language }: { active: string; language: Language }) {
+  const details = {
+    frontend: {
+      name: 'React Frontend', technology: 'React · Vite · PWA',
+      es: ['Presenta la interfaz y orquesta las interacciones del usuario.', 'Se comunica con el backend mediante APIs para gestionar eventos, compras y acceso.', 'Mantiene la interfaz separada de la lógica del servidor y consume contratos REST.', 'Envía solicitudes a Django REST Framework y recibe datos de operación y autenticación.'],
+      en: ['Presents the interface and coordinates user interactions.', 'Communicates with the backend through APIs for event, purchase and access workflows.', 'Keeps the interface separate from server logic and consumes REST contracts.', 'Sends requests to Django REST Framework and receives operational and authentication data.'],
+    },
+    django: {
+      name: 'Django REST Framework', technology: 'Python · Django · DRF',
+      es: ['Expone APIs, valida operaciones y centraliza la lógica de negocio.', 'Organiza autenticación, permisos y procesos de la plataforma dentro de una aplicación backend mantenible.', 'Usa Django como base de dominio y DRF para construir el contrato HTTP de forma explícita.', 'Recibe solicitudes del frontend y coordina PostgreSQL, Redis y Celery según el caso de uso.'],
+      en: ['Exposes APIs, validates operations and centralizes business logic.', 'Organizes authentication, permissions and platform workflows in a maintainable backend application.', 'Uses Django as the domain foundation and DRF to define the HTTP contract explicitly.', 'Receives frontend requests and coordinates PostgreSQL, Redis and Celery as needed.'],
+    },
+    postgres: {
+      name: 'PostgreSQL', technology: 'PostgreSQL',
+      es: ['Persiste modelos, relaciones y datos operativos.', 'Actúa como fuente principal de datos para la plataforma y las operaciones de negocio.', 'Se utiliza como motor relacional para representar relaciones y mantener integridad.', 'Recibe operaciones desde Django REST Framework para consultas y persistencia.'],
+      en: ['Persists models, relationships and operational data.', 'Acts as the primary data source for the platform and business operations.', 'Provides a relational engine to represent relationships and preserve integrity.', 'Receives queries and persistence operations from Django REST Framework.'],
+    },
+    async: {
+      name: 'Redis / Celery', technology: 'Redis · Celery',
+      es: ['Coordina procesamiento en segundo plano y tareas asíncronas.', 'Permite separar tareas que pueden ejecutarse fuera del ciclo inmediato de una petición HTTP.', 'Redis actúa como infraestructura de cola; Celery ejecuta y organiza las tareas.', 'Django puede publicar trabajo cuando una operación requiere procesamiento asíncrono.'],
+      en: ['Coordinates background processing and asynchronous tasks.', 'Separates work that can run outside the immediate HTTP request cycle.', 'Redis provides queue infrastructure; Celery schedules and runs tasks.', 'Django can enqueue work when an operation requires asynchronous processing.'],
+    },
+    devops: {
+      name: language === 'es' ? 'Infraestructura y operaciones' : 'Infrastructure & Operations', technology: 'Docker · GitHub Actions · CI/CD · Observability',
+      es: ['Empaqueta, despliega y ayuda a observar el sistema.', 'Agrupa prácticas para llevar cambios a producción y revisar el comportamiento de la plataforma.', 'Docker proporciona un entorno reproducible; CI/CD automatiza validaciones y despliegues; la observabilidad aporta señales operativas.', 'Acompaña al frontend, backend, PostgreSQL, Redis y Celery.'],
+      en: ['Packages, deploys and helps monitor the system.', 'Groups practices for shipping changes and reviewing platform behavior in production.', 'Docker provides a reproducible environment; CI/CD automates checks and deployments; observability provides operational signals.', 'Supports the frontend, backend, PostgreSQL, Redis and Celery.'],
+    },
+  } as const
+  const detail = details[active as keyof typeof details] ?? details.django
+  const [responsibility, description, decisions, relations] = detail[language]
+  return (
+    <aside className="architecture-detail" aria-live="polite">
+      <p className="architecture-detail-kicker">{copy[language].selectedComponent}</p>
+      <h3>{detail.name}</h3>
+      <dl>
+        <div><dt>{copy[language].technology}</dt><dd>{detail.technology}</dd></div>
+        <div><dt>{copy[language].responsibility}</dt><dd>{responsibility}</dd></div>
+        <div><dt>{copy[language].detailDescription}</dt><dd>{description}</dd></div>
+        <div><dt>{copy[language].decisions}</dt><dd>{decisions}</dd></div>
+        <div><dt>{copy[language].relations}</dt><dd>{relations}</dd></div>
+      </dl>
+    </aside>
+  )
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [activeArchitecture, setActiveArchitecture] = useState('django')
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem('language') === 'en' ? 'en' : 'es'))
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'))
   const [welcome, setWelcome] = useState<'playing' | 'exiting' | 'done'>(() => (
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'playing'
   ))
@@ -136,7 +170,7 @@ function App() {
   useEffect(() => {
     if (welcome !== 'playing') return
 
-    let remaining = 3600
+    let remaining = 2800
     let startedAt = 0
     let timer = 0
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -241,7 +275,7 @@ function App() {
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
 
     targets.forEach((target, index) => {
-      const group = target.closest('.principles, .articles, .stack-grid, .certificate-list, .case-layout, .experience-card')
+      const group = target.closest('.principles, .stack-grid, .certificate-list, .case-layout, .experience-card')
       if (group) {
         const siblings = Array.from(group.querySelectorAll<HTMLElement>('[data-reveal]'))
         const position = Math.max(0, siblings.indexOf(target))
@@ -256,14 +290,6 @@ function App() {
       document.documentElement.classList.remove('scroll-reveal-ready')
     }
   }, [language])
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.documentElement.style.colorScheme = theme
-    localStorage.setItem('theme', theme)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0d12' : '#f7f6f2')
-    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
-  }, [theme])
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
@@ -315,11 +341,9 @@ function App() {
     localStorage.setItem('language', next)
     document.documentElement.lang = next
   }
-  const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
-
   const nav = [
-    ['home', t.home], ['stack', t.stack], ['about', t.about], ['projects', t.projects],
-    ['lab', t.lab], ['certificates', t.certificates], ['experience', t.experience],
+    ['home', t.home], ['engineering', t.engineering], ['about', t.about], ['projects', t.projects],
+    ['certificates', t.certificates], ['experience', t.experience], ['contact', t.contact],
   ]
 
   return (
@@ -341,12 +365,12 @@ function App() {
                 <img src={profileImage} srcSet={profileImageSrcSet} sizes={profileImageSizes} alt="Alejandro Cuevas González" width="300" height="300" fetchPriority="high" />
               </div>
               <div className="welcome-intro">
-                <p className="welcome-eyebrow"><span />{language === 'es' ? 'Backend Engineering' : 'Backend Engineering'}</p>
+                <p className="welcome-eyebrow"><span />{t.welcomeRole}</p>
                 <h1 id="welcome-title">Alejandro Cuevas González</h1>
-                <p>{language === 'es' ? 'Diseño APIs, datos y sistemas preparados para evolucionar.' : 'I design APIs, data, and systems prepared to evolve.'}</p>
+                <p>{t.welcomeDescription}</p>
               </div>
             </div>
-            <div className="welcome-footer"><span><i />{language === 'es' ? 'INICIALIZANDO PORTAFOLIO' : 'INITIALIZING PORTFOLIO'}</span><span className="welcome-progress"><b /></span></div>
+            <div className="welcome-footer"><span><i />{t.welcomeProgress}</span><span className="welcome-progress"><b /></span></div>
           </div>
         </div>
       )}
@@ -357,7 +381,6 @@ function App() {
         <span className="scroll-trace-node scroll-trace-node-stack" />
         <span className="scroll-trace-node scroll-trace-node-about" />
         <span className="scroll-trace-node scroll-trace-node-projects" />
-        <span className="scroll-trace-node scroll-trace-node-lab" />
         <span className="scroll-trace-node scroll-trace-node-certificates" />
         <span className="scroll-trace-node scroll-trace-node-experience" />
         <span className="scroll-trace-node scroll-trace-node-contact" />
@@ -365,10 +388,17 @@ function App() {
       <header className="header">
         <a className="brand" href="#home" aria-label="Alejandro Cuevas González"><span className="brand-mark">AC</span><span>Alejandro Cuevas González</span></a>
         <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{t.menu}</button>
-        <nav id="main-nav" className={menuOpen ? 'nav open' : 'nav'} aria-label="Primary navigation">
+        <nav id="main-nav" className={menuOpen ? 'nav open' : 'nav'} aria-label={t.primaryNavigation}>
           {nav.map(([id, label]) => <a key={id} className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
         </nav>
-        <div className="header-actions"><div className="language-switch" aria-label="Language"><button type="button" className={language === 'es' ? 'active' : ''} onClick={() => changeLanguage('es')}>ES</button><span>/</span><button type="button" className={language === 'en' ? 'active' : ''} onClick={() => changeLanguage('en')}>EN</button></div><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark} aria-pressed={theme === 'dark'} title={theme === 'dark' ? t.switchToLight : t.switchToDark}>{theme === 'dark' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>}</button><a className="contact-button" href="#contact" onClick={closeMenu}>{t.contact} <Arrow /></a></div>
+        <div className="header-actions">
+          <div className="language-switch" aria-label={t.languageLabel}>
+            <button type="button" className={language === 'es' ? 'active' : ''} onClick={() => changeLanguage('es')}>ES</button>
+            <span>/</span>
+            <button type="button" className={language === 'en' ? 'active' : ''} onClick={() => changeLanguage('en')}>EN</button>
+          </div>
+          <a className="contact-button" href="#contact" onClick={closeMenu}>{t.contact} <Arrow /></a>
+        </div>
       </header>
       <BackendScrollStory />
 
@@ -391,11 +421,11 @@ function App() {
               <a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span aria-hidden="true">↓</span></a>
             </div>
             <div className="tech-row" aria-label={language === 'es' ? 'Tecnologías principales' : 'Primary technologies'}><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
-            <div className="hero-meta"><span>Trinidad, Cuba · Remote</span><span><i /> {t.availability}</span></div>
+            <div className="hero-meta"><span>{language === 'es' ? 'Trinidad, Cuba · Remoto' : 'Trinidad, Cuba · Remote'}</span><span><i /> {t.availability}</span></div>
           </div>
         </section>
 
-        <section className="stack section" id="stack">
+        <section className="stack section" id="engineering">
           <canvas className="backend-story-canvas" data-story-canvas="index" aria-hidden="true" />
           <div className="section-heading" data-reveal><p className="kicker">{t.stackKicker}</p><h2>{t.stackTitle}</h2><p>{t.stackDescription}</p></div>
           <div className="stack-grid">
@@ -405,7 +435,21 @@ function App() {
         </section>
 
         <section className="philosophy section" id="about">
-          <div className="section-heading" data-reveal><p className="kicker">{t.philosophyKicker}</p><h2>{t.philosophyTitle}</h2></div>
+          <div className="about-layout">
+            <div className="section-heading" data-reveal>
+              <p className="kicker">{language === 'es' ? 'Perfil profesional' : 'Professional profile'}</p>
+              <h2>{language === 'es' ? 'Construyo software que resuelve problemas reales.' : 'I build software that solves real problems.'}</h2>
+            </div>
+            <div className="about-copy" data-reveal>
+              <p>{language === 'es' ? 'Soy creador y antiguo CTO de PATINPAY, una plataforma SaaS que desarrollé desde cero hasta producción. Trabajo principalmente en backend, diseño de APIs, lógica de negocio y sistemas mantenibles con Python y Django.' : 'I am the creator and former CTO of PATINPAY, a SaaS platform I developed from scratch to production. I mainly work across backend engineering, API design, business logic and maintainable systems with Python and Django.'}</p>
+              <p>{language === 'es' ? 'Mi experiencia incluye trabajar en productos completos: integración con PostgreSQL, Redis y Celery, autenticación, despliegues con Docker y CI/CD, y observabilidad en entornos de producción.' : 'My experience includes working across complete products: PostgreSQL integration, Redis and Celery, authentication, Docker and CI/CD deployments, and observability in production environments.'}</p>
+              <div className="about-links">
+                <a href="https://linkedin.com/in/alejandro-cuevas" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+                <a href="https://github.com/alejcuevas97" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+              </div>
+            </div>
+          </div>
+          <div className="section-heading philosophy-heading" data-reveal><p className="kicker">{t.philosophyKicker}</p><h2>{t.philosophyTitle}</h2></div>
           <div className="principles">
             {[
               ['01', 'layers', t.principles[0][0], t.principles[0][1]],
@@ -417,6 +461,26 @@ function App() {
         </section>
 
         <section className="case-study section" id="projects">
+          <div className="case-study-header" data-reveal>
+            <p className="kicker">{language === 'es' ? 'Estudio de caso principal' : 'Primary case study'}</p>
+            <h2>PATINPAY</h2>
+            <p>{language === 'es' ? 'Una plataforma SaaS diseñada y desarrollada desde cero hasta producción para la gestión de eventos.' : 'A SaaS platform designed and developed from scratch to production for event management.'}</p>
+          </div>
+          <nav className="case-study-nav" aria-label={t.caseNavigationLabel} data-reveal>
+            {t.caseSections.map((item, index) => <a href="#case-study-details" key={item}><span>{String(index + 1).padStart(2,'0')}</span>{item}</a>)}
+          </nav>
+          <div className="case-study-details" id="case-study-details">
+            <article data-reveal><p className="kicker">01 · {t.caseSections[0]}</p><h3>{language === 'es' ? 'Producto completo, construido desde cero' : 'A complete product, built from scratch'}</h3><p>{language === 'es' ? 'PATINPAY reúne interfaces web, APIs, persistencia, procesamiento asíncrono e infraestructura para operaciones de eventos.' : 'PATINPAY combines web interfaces, APIs, persistence, asynchronous processing and infrastructure for event operations.'}</p></article>
+            <article data-reveal><p className="kicker">02 · {t.caseSections[1]}</p><h3>{language === 'es' ? 'Arquitectura modular orientada al dominio' : 'Domain-oriented modular architecture'}</h3><p>{language === 'es' ? <>El sistema separa interfaz React, API Django/DRF, PostgreSQL y procesamiento Redis/Celery. Las decisiones concretas se pueden explorar en el {t.architectureLabReference}.</> : 'The system separates React UI, Django/DRF API, PostgreSQL and Redis/Celery processing. Concrete decisions can be explored in Architecture Lab.'}</p></article>
+            <article data-reveal><p className="kicker">03 · {t.caseSections[2]}</p><h3>Python · Django · Django REST Framework</h3><p>{language === 'es' ? 'La implementación backend incluye APIs REST, autenticación JWT con roles, lógica de negocio y validaciones.' : 'The backend implementation includes REST APIs, role-based JWT authentication, business logic and validation.'}</p></article>
+            <article data-reveal><p className="kicker">04 · {t.caseSections[3]}</p><h3>PostgreSQL</h3><p>{language === 'es' ? 'El proyecto utiliza PostgreSQL como motor principal de datos para modelos y relaciones del dominio.' : 'The project uses PostgreSQL as the primary data engine for domain models and relationships.'}</p></article>
+            <article data-reveal><p className="kicker">05 · {language === 'es' ? 'Autenticación y seguridad' : 'Authentication & Security'}</p><h3>{language === 'es' ? 'Autenticación basada en roles' : 'Role-based authentication'}</h3><p>{language === 'es' ? 'El backend implementa autenticación JWT y control de acceso por roles dentro de la plataforma.' : 'The backend implements JWT authentication and role-based access control within the platform.'}</p></article>
+            <article data-reveal><p className="kicker">06 · {t.caseSections[5]}</p><h3>Redis · Celery</h3><p>{language === 'es' ? 'Redis y Celery se utilizan para tareas en segundo plano relacionadas con compras y notificaciones.' : 'Redis and Celery support background tasks related to purchases and notifications.'}</p></article>
+            <article data-reveal><p className="kicker">07 · {t.caseSections[6]}</p><h3>Payments · Webhooks · QR · LiveKit</h3><p>{language === 'es' ? 'La plataforma integra pagos, webhooks, control de acceso por QR y LiveKit para streaming.' : 'The platform integrates payments, webhooks, QR-based access control and LiveKit for streaming.'}</p></article>
+            <article data-reveal><p className="kicker">08 · {t.caseSections[7]}</p><h3>Docker · GitHub Actions · Grafana · Loki · Prometheus · Tempo</h3><p>{language === 'es' ? 'El despliegue incluye Docker y GitHub Actions, con observabilidad mediante Grafana, Loki, Prometheus y Tempo.' : 'Deployment includes Docker and GitHub Actions, with observability through Grafana, Loki, Prometheus and Tempo.'}</p></article>
+            <article data-reveal><p className="kicker">09 · {language === 'es' ? 'Retos y aprendizajes' : 'Challenges & Lessons'}</p><h3>{language === 'es' ? 'Aprendizajes de construir un producto real' : 'Lessons from building a real product'}</h3><p>{language === 'es' ? 'El proyecto fue una experiencia completa de producto: integración de backend, frontend, datos, tareas asíncronas y operación en producción. El detalle de capturas, endpoints y métricas se completa únicamente con evidencia disponible.' : 'The project was a complete product experience across backend, frontend, data, async tasks and production operation. Screenshots, endpoints and metrics will be completed only with available evidence.'}</p></article>
+          </div>
+
           <a className="back-link" href="#home" data-reveal>{t.back}</a>
           <div className="case-layout">
             <div className="case-copy" data-reveal>
@@ -431,24 +495,25 @@ function App() {
             <aside className="case-index">
               {t.caseIndex.map(([icon, title, text]) => <article key={title}><Icon name={icon}/><div><h3>{title}</h3><p>{text}</p></div></article>)}
             </aside>
-            <div className="system-diagram">
-              <p className="diagram-title">{t.architectureTitle}</p>
-              <div className="system-users"><div>♟</div><span>{t.users}</span></div>
-              <div className="system-browser"><div>▣</div><span>{t.webApp}</span></div>
-              <div className="system-api"><div>&lt;/&gt;</div><span>API</span></div>
-              <div className="system-line"><span /><span /><span /></div>
-              <div className="system-django"><span className="django-mark">dj</span> Django</div>
-              <div className="system-services"><div>♢<span>PostgreSQL</span></div><div className="redis-service">◆<span>Redis</span></div><div>C<span>Celery</span></div></div>
+            <div className="architecture-lab">
+              <p className="diagram-title">{t.architectureTitleLab}</p>
+              <div className="architecture-lab-grid">
+                <div className="architecture-lab-flow" role="group" aria-label={t.architectureGroupLabel}>
+                  <button type="button" className={`architecture-node${activeArchitecture === 'frontend' ? ' is-active' : ''}`} onClick={() => setActiveArchitecture('frontend')}><span>01</span><div><strong>React Frontend</strong><small>{t.frontendCommunication}</small></div></button>
+                  <span className="architecture-connector" aria-hidden="true">↓</span>
+                  <button type="button" className={`architecture-node architecture-node-primary${activeArchitecture === 'django' ? ' is-active' : ''}`} onClick={() => setActiveArchitecture('django')}><span>02</span><div><strong>Django REST Framework</strong><small>{t.backendBusiness}</small></div></button>
+                  <div className="architecture-branches">
+                    <button type="button" className={`architecture-node${activeArchitecture === 'postgres' ? ' is-active' : ''}`} onClick={() => setActiveArchitecture('postgres')}><span>03</span><div><strong>PostgreSQL</strong><small>{t.modelsRelations}</small></div></button>
+                    <button type="button" className={`architecture-node${activeArchitecture === 'async' ? ' is-active' : ''}`} onClick={() => setActiveArchitecture('async')}><span>04</span><div><strong>Redis / Celery</strong><small>{t.queuesTasks}</small></div></button>
+                  </div>
+                  <span className="architecture-connector architecture-connector-devops" aria-hidden="true">↕</span>
+                  <button type="button" className={`architecture-node${activeArchitecture === 'devops' ? ' is-active' : ''}`} onClick={() => setActiveArchitecture('devops')}><span>05</span><div><strong>{language === 'es' ? 'Infraestructura' : 'Infrastructure'}</strong><small>{t.infrastructureShort}</small></div></button>
+                </div>
+                <ArchitectureDetails active={activeArchitecture} language={language} />
+              </div>
             </div>
           </div>
           <div className="case-foot" data-reveal><div><strong>{t.integrations}</strong><p>{t.integrationText}</p></div><div><strong>{t.infrastructure}</strong><p>{t.infrastructureText}</p></div><a className="button primary" href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div>
-        </section>
-
-        <section className="lab section" id="lab">
-          <div className="lab-heading" data-reveal><div><p className="kicker">{t.labKicker}</p><h2>{t.labTitle}</h2></div><a href="#lab">{t.labIntro} <Arrow /></a></div>
-          <div className="articles">
-            {t.labArticles.map(([category, title, time], index) => <article className="article-card" data-reveal key={title}><div className="code-preview"><div className="code-dots"><i/><i/><i/></div><pre><code>{index === 0 ? 'class TaskViewSet:\n    queryset = Task.objects.all()' : index === 1 ? '@shared_task\ndef notify_user(user_id):\n    send_notification(user_id)' : 'SELECT * FROM systems\nWHERE status = \'production\';'}</code></pre></div><div className="article-meta"><span>{category}</span><span>{language === 'es' ? `${time} de lectura` : `${time} read`}</span></div><h3>{title}</h3><a href="#lab">{t.read} <Arrow /></a></article>)}
-          </div>
         </section>
 
         <section className="certificates section" id="certificates">
@@ -465,8 +530,8 @@ function App() {
 
         <section className="experience section" id="experience">
           <div className="section-heading" data-reveal><p className="kicker">{t.experienceKicker}</p><h2>{t.experienceTitle}</h2></div>
-          <article className="experience-card" data-reveal><div className="experience-role"><span className="role-dot"/><div><h3>PATINPAY</h3><p>{t.experiencePatinpayRole}</p></div></div><div className="experience-copy"><p>{t.experiencePatinpayDescription}</p><ul>{t.experiencePatinpayItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
-          <article className="experience-card" data-reveal><div className="experience-role"><span className="role-dot"/><div><h3>FariTurs</h3><p>{t.experienceFaritursRole}</p></div></div><div className="experience-copy"><p>{t.experienceFaritursDescription}</p><ul>{t.experienceFaritursItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://fariturs.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
+          <article className="experience-card" data-reveal><div className="experience-role"><span className="role-dot"/><div><span className="project-type">{t.projectTypePatinpay}</span><h3>PATINPAY</h3><p>{t.experiencePatinpayRole}</p></div></div><div className="experience-copy"><p>{t.experiencePatinpayDescription}</p><ul>{t.experiencePatinpayItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://patinpay-frontend.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
+          <article className="experience-card" data-reveal><div className="experience-role"><span className="role-dot"/><div><span className="project-type">{t.projectTypeFariTurs}</span><h3>FariTurs</h3><p>{t.experienceFaritursRole}</p></div></div><div className="experience-copy"><p>{t.experienceFaritursDescription}</p><ul>{t.experienceFaritursItems.map(item => <li key={item}>{item}</li>)}</ul><div className="project-links"><a href="https://fariturs.pages.dev" target="_blank" rel="noreferrer">{t.website} <Arrow /></a></div></div></article>
         </section>
 
         <section className="contact section" id="contact">

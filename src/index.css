@@ -1,24 +1,32 @@
 :root {
   font-family: Inter, 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  color: #ecebe8;
-  background: #100f0e;
+  color-scheme: dark;
+  color: #d9d9d9;
+  background: #1d1d1d;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --lime: #2f4fa0;
-  --blue: #8fa9e0;
-  --cyan: #a3b6e7;
-  --muted: #a19e97;
-  --line: rgba(228, 224, 214, .12);
+  --background: #1d1d1d;
+  --surface: #292929;
+  --surface-raised: #383838;
+  --border: #4a4a4a;
+  --text-primary: #d9d9d9;
+  --text-muted: #adadad;
+  --accent: #d9d9d9;
+  --lime: var(--accent);
+  --blue: var(--accent);
+  --cyan: #adadad;
+  --muted: var(--text-muted);
+  --line: var(--border);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-body { margin: 0; min-width: 0; background: #100f0e; font-size: 17px; line-height: 1.6; }
+body { margin: 0; min-width: 0; background: var(--background); color: var(--text-primary); font-size: 17px; line-height: 1.6; }
 button, a, input, textarea, select { font-family: Inter, 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif; }
 code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 a { color: inherit; }
 button { cursor: pointer; }
 button, a, .button { touch-action: manipulation; }
-::selection { background: rgba(47, 79, 160, .3); }
+::selection { background: rgba(217, 217, 217, .28); color: #1d1d1d; }
 #root { min-height: 100vh; }
