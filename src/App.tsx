@@ -319,7 +319,7 @@ function App() {
               <p>{language === 'es' ? 'Soy Ingeniero de Software con especialización en backend y experiencia construyendo un producto SaaS real desde la idea hasta producción. En PATINPAY asumí el desafío completo de diseñar el backend, conectar los datos y los servicios, integrar flujos operativos y llevar la plataforma a producción.' : 'I am a Software Engineer specializing in backend engineering, with experience building a real SaaS product from idea to production. At PATINPAY, I took on the complete challenge of designing the backend, connecting data and services, integrating operational workflows and bringing the platform to production.'}</p>
               <p>{language === 'es' ? 'Mi forma de trabajar combina arquitectura mantenible, APIs claras, modelos de datos consistentes y procesamiento asíncrono. Utilizo Python y Django como base para convertir necesidades de negocio en sistemas verificables y preparados para evolucionar.' : 'My approach combines maintainable architecture, clear APIs, consistent data models and asynchronous processing. I use Python and Django as a foundation for turning business needs into verifiable systems designed to evolve.'}</p>
               <div className="about-links">
-                <a href="https://linkedin.com/in/alejandro-cuevas" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+                <a href="https://www.linkedin.com/in/alejandro-cuevas-gonz%C3%A1lez-22340b124" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
                 <a href="https://github.com/alejcuevas97" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
               </div>
             </div>
@@ -419,7 +419,7 @@ function App() {
         </section>
 
         <section className="contact section" id="contact">
-          <div className="contact-grid"><div data-reveal><p className="kicker">{t.contactKicker}</p><h2>{t.contactTitle}</h2><p>{t.contactDescription}</p>          <div className="contact-links"><a href="https://linkedin.com/in/alejandro-cuevas" target="_blank" rel="noreferrer">in <span>LinkedIn</span></a><a href="https://github.com/alejcuevas97" target="_blank" rel="noreferrer">⌘ <span>GitHub</span></a><a href="mailto:alejcuevas97@gmail.com">@ <span>Email</span></a></div><a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span>↓</span></a></div><div className="contact-cta" data-reveal><h2>{t.ctaTitle}</h2><p>{t.ctaDescription}</p><div className="availability"><span/> {t.availability}</div><a className="email-link" href="mailto:alejcuevas97@gmail.com">{t.contact} <Arrow /></a></div></div>
+          <div className="contact-grid"><div data-reveal><p className="kicker">{t.contactKicker}</p><h2>{t.contactTitle}</h2><p>{t.contactDescription}</p>          <div className="contact-links"><a href="https://www.linkedin.com/in/alejandro-cuevas-gonz%C3%A1lez-22340b124" target="_blank" rel="noreferrer">in <span>LinkedIn</span></a><a href="https://github.com/alejcuevas97" target="_blank" rel="noreferrer">⌘ <span>GitHub</span></a><a href="mailto:alejcuevas97@gmail.com">@ <span>Email</span></a></div><a className="button secondary" href="/Alejandro-Cuevas-CV.pdf" download="Alejandro-Cuevas-CV.pdf">{t.cv} <span>↓</span></a></div><div className="contact-cta" data-reveal><h2>{t.ctaTitle}</h2><p>{t.ctaDescription}</p><div className="availability"><span/> {t.availability}</div><a className="email-link" href="mailto:alejcuevas97@gmail.com">{t.contact} <Arrow /></a></div></div>
         </section>
       </main>
 
